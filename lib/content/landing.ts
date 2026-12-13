@@ -162,7 +162,7 @@ export const digitalExperienceContent = {
         "Acesso organizado pelo computador ou celular",
         "Centralização de documentos e orientações",
       ],
-      slotLabel: "Captura anonimizada do Portal do Paciente (Fase 4)",
+      slotLabel: "Estrutura ilustrativa · Visão geral do Portal do Paciente",
     },
     {
       id: "plano",
@@ -175,7 +175,7 @@ export const digitalExperienceContent = {
         "Lista de substituições pensada para sua rotina",
         "Orientações práticas de suplementação quando indicada",
       ],
-      slotLabel: "Captura anonimizada do Planejamento Alimentar (Fase 4)",
+      slotLabel: "Estrutura ilustrativa · Organização do Planejamento Alimentar",
     },
     {
       id: "cronograma",
@@ -188,7 +188,7 @@ export const digitalExperienceContent = {
         "Integração com metas de sono, água e refeições",
         "Evolução gradual sem sobrecarga",
       ],
-      slotLabel: "Captura anonimizada do Cronograma de Ações (Fase 4)",
+      slotLabel: "Estrutura ilustrativa · Cronograma semanal de ações",
     },
     {
       id: "checkins",
@@ -201,7 +201,7 @@ export const digitalExperienceContent = {
         "Feedback clínico registrado pelo Otávio",
         "Histórico transparente de cada ajuste realizado",
       ],
-      slotLabel: "Captura anonimizada de Check-ins e Feedbacks (Fase 4)",
+      slotLabel: "Estrutura ilustrativa · Registro de check-ins e feedbacks",
     },
   ] satisfies PortalTab[],
 } as const;
@@ -307,7 +307,7 @@ export const aboutContent = {
     },
     { label: "Registro profissional", value: "CRN-11 5161" },
   ],
-  portraitSlotLabel: "Retrato profissional de Otávio Costa Garcia (Fase 4)",
+  portraitSlotLabel: "Nutrição Clínica e Esportiva · Atendimento online",
 } as const;
 
 export const preConsultationContent = {

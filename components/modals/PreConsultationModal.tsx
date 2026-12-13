@@ -28,8 +28,23 @@ export function PreConsultationModal({
 
     trackEvent({ name: "typebot_open" });
 
+    let allowedOrigin: string | null = null;
+    try {
+      allowedOrigin = new URL(siteConfig.typebot.url).origin;
+    } catch {
+      allowedOrigin = null;
+    }
+
+    /**
+     * Observação técnica (Critério 6 / Spec 3.2):
+     * O embed direto via <iframe> hospedado em typebot.co preserva performance
+     * (zero JS de terceiros no carregamento inicial), porém só emite eventos de
+     * conclusão (typebotEnded / typebot-ended) caso o fluxo envie postMessage
+     * para window.parent. Por isso, o rodapé do modal oferece sempre saída
+     * explícita ("Fechar" / Escape) independente do callback.
+     */
     const handleTypebotMessage = (event: MessageEvent) => {
-      if (!event.origin.includes("typebot.co")) return;
+      if (!allowedOrigin || event.origin !== allowedOrigin) return;
 
       const data = event.data;
       if (

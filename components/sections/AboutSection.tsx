@@ -13,7 +13,7 @@ export function AboutSection() {
             width={2001}
             height={1601}
             className="media-slot__mark"
-            sizes="(min-width: 58rem) 34vw, 90vw"
+            sizes="(min-width: 58rem) 240px, 56vw"
           />
           <div className="media-slot__caption">
             <span className="media-slot__title">{aboutContent.heading}</span>

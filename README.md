@@ -1,96 +1,97 @@
-# Otávio Nutrição
+# Otávio Costa Garcia · Nutricionista
 
-Página única do nutricionista Otávio Costa Garcia — **www.otavionutri.com.br**.
+Landing page oficial do acompanhamento nutricional de 90 dias de **Otávio Costa Garcia** (`CRN-11 5161`) — **https://www.otavionutri.com.br**.
 
-Página de manutenção com a marca, o aviso **"Site em manutenção"**,
-a arte dos corredores e o botão **"Quero uma pré-consulta gratuita"**, que abre o chat no Typebot.
+Stack: **Next.js 16 (App Router)** · **React 19** · **TypeScript** · **CSS com Tokens** · **Supabase (Postgres + RLS)** · **GA4 com consentimento LGPD**.
 
-Stack: Next.js 16 (App Router), React 19, TypeScript e CSS puro com tokens.
+---
 
 ## Rodar localmente
 
-Requer Node 20.9.0 ou mais recente.
+Requer **Node.js 20.9+** e variáveis de ambiente configuradas em `.env.local` (use `.env.example` como referência).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra http://localhost:3000.
+Acesse `http://localhost:3000`.
 
-Outros comandos: `npm run build` e `npm start`.
+Outros comandos:
+- `npx tsc --noEmit` — checagem estrita de tipos TypeScript
+- `npm run build` — build otimizado de produção
+- `npm run start` — servidor local com build de produção
 
-## Estrutura
+---
 
-```
+## Estrutura principal
+
+```text
 app/
-  page.tsx                      ← a tela inteira (logo, arte, frase, botão)
-  layout.tsx                    ← fonte, metadados, idioma e tema inicial
-  theme-picker.tsx              ← seletor de tema no cabeçalho
-  globals.css                   ← composição responsiva, foco e interação do botão
-  tokens.css                    ← paleta, texto e movimento da tela
-  base.css                      ← estilos básicos
-  icon.svg                      ← favicon
-lib/site.ts                     ← nome e link do chat de pré-consulta
-public/images/
-  simbolo-nutri.png             ← símbolo em uso (2001 × 1601, fundo transparente)
-  logo-otavio-costa-garcia.png   ← logotipo completo original
-  corredores-pista.webp         ← arte em uso (1024 × 1024, fundo transparente)
-  dois-corredores-em-movimento.png ← arte original com a frase
+  page.tsx                        ← LP principal + JSON-LD (Person + ProfessionalService)
+  layout.tsx                      ← fontes Google, metadados SEO, Open Graph, Analytics + Banner LGPD
+  opengraph-image.tsx             ← geração estática de og:image (1200×630)
+  privacidade/page.tsx            ← Política de Privacidade (LGPD)
+  descadastro/page.tsx            ← Autoatendimento de revogação por token
+  robots.ts / sitemap.ts          ← rastreamento e indexação
+  api/newsletter/subscribe/       ← cadastro granular (e-mail + WhatsApp opcional) + trilha de auditoria
+  api/newsletter/unsubscribe/     ← revogação parcial/total via RPC no Supabase
+  tokens.css / base.css / globals.css
+components/
+  LandingExperience.tsx           ← orquestração das 12 seções + modal de pré-consulta
+  sections/                       ← Hero, Contexto, Proposta, Metodologia, Portal, Jornada, Orientação Zero, Sobre, Pré-consulta, FAQ, CTA Final, Newsletter
+  analytics/                      ← GA4/GTM condicionado ao aceite LGPD e banner de cookies
+  modals/PreConsultationModal.tsx ← modal acessível com Typebot carregado sob demanda
+lib/
+  config/site.ts                  ← marca, CRN, WhatsApp, Typebot, Instagram, GA4 e política de privacidade
+  config/offer.ts                 ← parâmetros do acompanhamento de 90 dias (preço oculto por padrão)
+  content/landing.ts              ← textos editoriais das 12 seções e 12 perguntas do FAQ
+  analytics/                      ← consent.ts e track.ts (sem envio de PII)
+  supabase/server.ts              ← cliente REST server-only (SERVICE_ROLE_KEY)
+supabase/
+  001..004_*.sql                  ← schema, logs de consentimento LGPD, RLS estrito e funções RPC
+docs/
+  PRD-LP-Otavio.md                ← documento normativo do produto
+  PLAN-Implementacao.md           ← plano mestre e controle de fases
+  specs/                          ← especificações das Fases 1 a 5
 ```
 
-## O que trocar
+---
 
-1. **Link do chat** — em `lib/site.ts`, `preConsultationUrl`. Hoje aponta para
-   `https://typebot.co/pre-consulta-drotavio`.
-2. **Arte** — a versão em uso está em `public/images/corredores-pista.webp`.
-   Ao substituí-la, atualize o caminho e as dimensões em `app/page.tsx` conforme necessário.
-3. **Símbolo** — está em `public/images/simbolo-nutri.png`. Ao substituir a imagem, atualize
-   o caminho e as dimensões em `app/page.tsx` conforme necessário.
-4. **Textos** — o aviso, a frase de apoio, o botão e o rodapé estão em `app/page.tsx`.
-   O título e a descrição para busca e redes ficam em `app/layout.tsx`.
-5. **Cores** — a paleta está em `app/tokens.css`. Fundo `#EAE8E4`, tinta `#14100B`
-   e laranja da marca `#CC8C44`.
+## Variáveis de ambiente
 
-## Como a tela se comporta
+Consulte [`.env.example`](./.env.example). Em produção/preview na Vercel, configure:
 
-- A partir de 48 rem, o texto e a arte ficam lado a lado.
-- Em telas estreitas, o aviso e o link aparecem antes da arte. O rótulo do botão pode quebrar
-  em linhas e o crédito acompanha a altura do conteúdo.
-- O seletor no cabeçalho usa os ícones de monitor, sol e lua para **Sistema**, **Claro** e
-  **Escuro**. Sistema acompanha a preferência do dispositivo. A escolha manual é salva no navegador.
-- O botão é preto no claro e amarelo no escuro. No escuro, um reflexo cruza a superfície
-  ao interagir. Com movimento reduzido, a resposta aparece na cor e no foco.
+- `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
+- `LGPD_IP_HASH_SALT` (string aleatória longa para hash de IP nos logs de consentimento)
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` (padrão: `5599984392185`)
+- `NEXT_PUBLIC_TYPEBOT_URL` (padrão: `https://typebot.co/pre-consulta-drotavio`)
+- `NEXT_PUBLIC_INSTAGRAM_URL` (padrão: `https://www.instagram.com/otavviocosta`)
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (padrão: `G-S42ZDPR4QT`) e opcionalmente `NEXT_PUBLIC_GTM_ID`
+- `NEXT_PUBLIC_SHOW_PUBLIC_PRICE` (`false` por padrão conforme regra ética da PRD)
 
-## Publicar no GitHub
+---
 
-```bash
-git init
-git add .
-git commit -m "splash com a arte dos corredores e botão de pré-consulta"
-git branch -M main
-git remote add origin https://github.com/ootaviovitor/otavionutri.git
-git push -u origin main
-```
+## Onde atualizar quando chegarem os ativos da Fase 4
 
-## Publicar na Vercel
+1. **Identidade visual (cores e tipografia):** ajustar os tokens em `app/tokens.css` e, se o manual definir outras famílias tipográficas, atualizar `app/layout.tsx`.
+2. **Logotipo SVG/PNG:** substituir o símbolo provisório em `components/layout/SiteHeader.tsx` e `app/icon.svg`.
+3. **Fotografias oficiais:** substituir os slots provisórios em `components/sections/HeroSection.tsx` e `components/sections/AboutSection.tsx` (e opcionalmente `app/opengraph-image.tsx`).
+4. **Capturas anonimizadas do Portal do Paciente:** substituir o frame estrutural `.portal-frame` em `components/sections/DigitalExperienceSection.tsx` pelas imagens `webp`/`avif` via `next/image`.
+5. **Newsletter (ESP futuro):** conectar o provedor escolhido em `app/api/newsletter/subscribe/route.ts` e atualizar `siteConfig.newsletter` em `lib/config/site.ts`.
 
-1. Em [vercel.com/new](https://vercel.com/new), importe o repositório do GitHub.
-2. A Vercel detecta o Next.js sozinha — não precisa mudar build nem output.
-3. Deploy. O site fica no ar em um endereço `*.vercel.app`.
+---
 
-## Domínio www.otavionutri.com.br
+## Observação técnica — Typebot (`onEnd`)
 
-1. No projeto da Vercel: **Settings → Domains → Add**, adicione `www.otavionutri.com.br` e também `otavionutri.com.br`.
-2. Escolha o `www` como domínio principal; a Vercel cria o redirecionamento do domínio sem `www`.
-3. No Registro.br (ou onde o domínio foi registrado), aponte o DNS com os registros que a Vercel mostrar na tela.
-   Normalmente são:
-   - `www` → **CNAME** `cname.vercel-dns.com`
-   - `@` (apex) → **A** `76.76.21.21`
-4. Espere a propagação (de minutos a algumas horas). O certificado HTTPS é emitido pela própria Vercel.
-5. Se for usar e-mail no domínio depois, prefira configurar o DNS pelo nameserver da Vercel para não misturar com os registros MX.
+O fluxo de pré-consulta (`https://typebot.co/pre-consulta-drotavio`) é carregado sob demanda dentro de um `<iframe>` apenas quando o modal é aberto, evitando scripts de terceiros no carregamento inicial da landing page.
 
-## Próximos passos
+Como um `<iframe>` hospedado em domínio externo (`typebot.co`) só notifica a janela pai ao concluir caso o próprio fluxo dispare `postMessage` (`typebotEnded` / `typebot-ended`), o `PreConsultationModal.tsx` escuta esse evento com validação estrita de origem e também disponibiliza fechamento explícito permanente (*Fechar* / `Escape` / clique fora / *Abrir em nova aba*), garantindo que o visitante retorne à navegação sem bloqueios.
 
-- Destino depois do chat: página de obrigado, WhatsApp ou agenda.
-- Quando o site voltar, trocar esta tela pela página completa (sobre, como funciona, resultados, contato).
+---
+
+## Publicação na Vercel e domínio oficial
+
+1. **Preview:** pushes na branch `feat/landing-page-preview` geram deploys automáticos de preview.
+2. **Produção:** após concluir a Fase 4 e validar as variáveis de ambiente na Vercel, realizar merge para `main`.
+3. **Domínio `www.otavionutri.com.br`:** em **Settings → Domains**, configurar `www.otavionutri.com.br` como principal e `otavionutri.com.br` com redirecionamento para `www`, garantindo HTTPS ativo e smoke test final dos fluxos em produção.

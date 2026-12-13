@@ -63,14 +63,15 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
               height={1601}
               className="media-slot__mark"
               priority
-              sizes="(min-width: 60rem) 32vw, 90vw"
+              sizes="(min-width: 60rem) 240px, 56vw"
             />
             <div className="media-slot__caption">
               <span className="media-slot__title">
                 Acompanhamento Nutricional de 90 Dias
               </span>
               <span className="media-slot__note">
-                Espaço reservado para fotografia editorial oficial (Fase 4).
+                Consulta inicial por videochamada, plano em até 24h e ajustes
+                quinzenais.
               </span>
             </div>
           </div>

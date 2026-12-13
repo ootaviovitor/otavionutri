@@ -36,12 +36,13 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="brand-link" aria-label="Página inicial">
+        <Link href="/" className="brand-link">
           <Image
             src="/images/simbolo-nutri.png"
             alt=""
-            width={2001}
-            height={1601}
+            width={34}
+            height={27}
+            sizes="34px"
             className="brand-link__mark"
             priority
           />
