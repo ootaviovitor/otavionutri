@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { trackEvent } from "@/lib/analytics/track";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
 const navItems = [
   { href: "/#metodologia", label: "Metodologia" },
@@ -37,15 +37,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link href="/" className="brand-link">
-          <Image
-            src="/images/simbolo-nutri.png"
-            alt=""
-            width={34}
-            height={27}
-            sizes="34px"
-            className="brand-link__mark"
-            priority
-          />
+          <BrandSymbol className="brand-link__mark" decorative />
           <span className="brand-link__text">
             <span className="brand-link__name">{siteConfig.brand.name}</span>
             <span className="brand-link__crn">

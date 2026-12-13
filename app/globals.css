@@ -159,6 +159,7 @@
 .brand-link__mark {
   width: 34px;
   height: auto;
+  aspect-ratio: 386.39 / 309.11;
   flex-shrink: 0;
 }
 
@@ -281,6 +282,7 @@
   right: -7rem;
   width: clamp(22rem, 42vw, 38rem);
   height: auto;
+  aspect-ratio: 386.39 / 309.11;
   opacity: 0.06;
   pointer-events: none;
   user-select: none;
@@ -374,6 +376,7 @@
   transform: translate(-50%, -58%);
   width: min(52%, 14rem);
   height: auto;
+  aspect-ratio: 386.39 / 309.11;
   opacity: 0.72;
   pointer-events: none;
 }

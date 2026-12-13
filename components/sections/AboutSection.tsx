@@ -1,19 +1,15 @@
-import Image from "next/image";
 import { aboutContent } from "@/lib/content/landing";
 import { Section } from "@/components/ui/Section";
+import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
 export function AboutSection() {
   return (
     <Section id="sobre" surface ariaLabelledBy="about-heading">
       <div className="about-grid">
         <div className="media-slot media-slot--portrait">
-          <Image
-            src="/images/simbolo-nutri.png"
-            alt="Identidade visual de Otávio Costa Garcia"
-            width={2001}
-            height={1601}
+          <BrandSymbol
             className="media-slot__mark"
-            sizes="(min-width: 58rem) 240px, 56vw"
+            label="Identidade visual de Otávio Costa Garcia"
           />
           <div className="media-slot__caption">
             <span className="media-slot__title">{aboutContent.heading}</span>

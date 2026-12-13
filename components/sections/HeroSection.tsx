@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { heroContent } from "@/lib/content/landing";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { trackEvent } from "@/lib/analytics/track";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
 interface HeroSectionProps {
   onOpenPreConsultation: () => void;
@@ -13,16 +13,7 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
 
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <Image
-        src="/images/simbolo-nutri.png"
-        alt=""
-        width={480}
-        height={384}
-        sizes="(min-width: 60rem) 38vw, 22rem"
-        className="hero__watermark"
-        priority
-        aria-hidden="true"
-      />
+      <BrandSymbol className="hero__watermark" decorative />
       <div className="container hero__grid">
         <div>
           <h1 id="hero-heading" className="hero__title">
@@ -66,14 +57,9 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
 
         <div className="hero__visual">
           <div className="media-slot media-slot--hero">
-            <Image
-              src="/images/simbolo-nutri.png"
-              alt="Símbolo profissional de Otávio Costa Garcia"
-              width={2001}
-              height={1601}
+            <BrandSymbol
               className="media-slot__mark"
-              priority
-              sizes="(min-width: 60rem) 240px, 56vw"
+              label="Símbolo profissional de Otávio Costa Garcia"
             />
             <div className="media-slot__caption">
               <span className="media-slot__title">
