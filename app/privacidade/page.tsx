@@ -37,7 +37,10 @@ export default function PrivacyPage() {
         <h2>2. Quais dados coletamos e para qual finalidade</h2>
         <ul>
           <li>
-            <strong>Newsletter (e-mail obrigatório e WhatsApp opcional):</strong>{" "}
+            <strong>
+              {siteConfig.newsletter.editorialName ?? "Newsletter"} (e-mail
+              obrigatório e WhatsApp opcional):
+            </strong>{" "}
             utilizados exclusivamente para envio de conteúdos informativos e
             atualizações relacionadas à nutrição, mediante consentimento
             específico e separado por canal.

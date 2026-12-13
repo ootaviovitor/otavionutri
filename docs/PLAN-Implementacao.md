@@ -4,9 +4,11 @@
 **Stack:** Next.js 16.4.6 (App Router) · React 19.3.1 · TypeScript · CSS com Tokens · Supabase (Postgres + RLS)  
 **Domínio oficial:** `https://www.otavionutri.com.br`  
 **WhatsApp configurado:** `+55 99 98439-2185` (`https://wa.me/5599984392185`)  
-**Typebot pré-consulta:** `https://typebot.co/pre-consulta-drotavio` (fluxo completo validado)  
-**Instagram configurado:** `https://www.instagram.com/otavviocosta`  
+**Typebot pré-consulta:** `https://typebot.co/pre-consulta-drotavio` (fluxo completo validado + script `postMessage` ao finalizar)  
+**Instagram configurado:** `https://www.instagram.com/otavviocosta` *(única rede social ativa)*  
+**Newsletter configurada:** `Padrão Fitness Newsletter` *(captação LGPD ativa no Supabase; envio futuro planejado via **AWS SES** com identidade dedicada para `otavionutri.com.br`)*  
 **GA4 configurado:** `G-S42ZDPR4QT` (com consentimento LGPD)  
+**Vercel configurada:** Projeto `otavionutri` (`otaviocostand-6787`) com variáveis de ambiente em **Preview** e **Production**, e domínios `www.otavionutri.com.br` + `otavionutri.com.br` (redirect 308) vinculados  
 **Pendências registradas:** Manual de Identidade Visual (cores/tipografia/logo SVG finais, fotos profissionais e capturas anonimizadas do portal).
 
 ---

@@ -47,12 +47,16 @@ export function PreConsultationModal({
       if (!allowedOrigin || event.origin !== allowedOrigin) return;
 
       const data = event.data;
-      if (
-        typeof data === "object" &&
-        data !== null &&
-        ("typebotEnded" in data ||
-          ("name" in data && data.name === "typebot-ended"))
-      ) {
+      const isEndedMessage =
+        data === "typebot-ended" ||
+        (typeof data === "object" &&
+          data !== null &&
+          (("typebotEnded" in data &&
+            Boolean((data as { typebotEnded?: unknown }).typebotEnded)) ||
+            ("name" in data &&
+              (data as { name?: unknown }).name === "typebot-ended")));
+
+      if (isEndedMessage) {
         setFlowCompleted(true);
         if (!completedTrackedRef.current) {
           completedTrackedRef.current = true;

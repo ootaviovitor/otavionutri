@@ -151,8 +151,11 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
-      message:
-        "Inscrição confirmada! Obrigado por acompanhar os conteúdos de Otávio Costa Garcia.",
+      message: `Inscrição confirmada${
+        siteConfig.newsletter.editorialName
+          ? ` na ${siteConfig.newsletter.editorialName}`
+          : ""
+      }! Obrigado por acompanhar os conteúdos de Otávio Costa Garcia.`,
       unsubscribeUrl: `${siteConfig.privacy.unsubscribePath}?token=${subscriber.unsubscribe_token}`,
     },
     { status: 201 }

@@ -121,6 +121,11 @@ export function NewsletterSection() {
     <Section id="newsletter" surface ariaLabelledBy="newsletter-heading">
       <div className="newsletter-wrap">
         <div>
+          {siteConfig.newsletter.editorialName ? (
+            <p className="newsletter-eyebrow">
+              {siteConfig.newsletter.editorialName}
+            </p>
+          ) : null}
           <h2 id="newsletter-heading" className="section-title">
             {newsletterContent.heading}
           </h2>

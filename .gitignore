@@ -14,3 +14,5 @@ pnpm-debug.log*
 shots/
 .shots/
 *.tsbuildinfo
+.vercel
+.env*

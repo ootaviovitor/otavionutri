@@ -46,8 +46,9 @@ export const siteConfig = {
       "Os dados cadastrados permanecem armazenados enquanto houver consentimento ativo. Registros pendentes não confirmados são excluídos após 30 dias.",
   },
   newsletter: {
-    editorialName: null as string | null,
+    editorialName: "Padrão Fitness Newsletter" as string | null,
     providerConfigured: false,
+    plannedProvider: "aws_ses" as const,
   },
   analytics: {
     gaMeasurementId:

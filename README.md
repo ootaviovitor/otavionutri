@@ -78,7 +78,7 @@ Consulte [`.env.example`](./.env.example). Em produção/preview na Vercel, conf
 2. **Logotipo SVG/PNG:** substituir o símbolo provisório em `components/layout/SiteHeader.tsx` e `app/icon.svg`.
 3. **Fotografias oficiais:** substituir os slots provisórios em `components/sections/HeroSection.tsx` e `components/sections/AboutSection.tsx` (e opcionalmente `app/opengraph-image.tsx`).
 4. **Capturas anonimizadas do Portal do Paciente:** substituir o frame estrutural `.portal-frame` em `components/sections/DigitalExperienceSection.tsx` pelas imagens `webp`/`avif` via `next/image`.
-5. **Newsletter (ESP futuro):** conectar o provedor escolhido em `app/api/newsletter/subscribe/route.ts` e atualizar `siteConfig.newsletter` em `lib/config/site.ts`.
+5. **Newsletter (AWS SES futuro):** a `Padrão Fitness Newsletter` já grava os inscritos e consentimentos no Supabase (`sync_status: "not_configured"`). Quando for ativar o disparo via **AWS SES** (aproveitando a conta AWS existente com identidade separada para `otavionutri.com.br` — DKIM/SPF/DMARC), conectar o envio em `app/api/newsletter/subscribe/route.ts` / worker e marcar `siteConfig.newsletter.providerConfigured = true` em `lib/config/site.ts`.
 
 ---
 
@@ -86,12 +86,12 @@ Consulte [`.env.example`](./.env.example). Em produção/preview na Vercel, conf
 
 O fluxo de pré-consulta (`https://typebot.co/pre-consulta-drotavio`) é carregado sob demanda dentro de um `<iframe>` apenas quando o modal é aberto, evitando scripts de terceiros no carregamento inicial da landing page.
 
-Como um `<iframe>` hospedado em domínio externo (`typebot.co`) só notifica a janela pai ao concluir caso o próprio fluxo dispare `postMessage` (`typebotEnded` / `typebot-ended`), o `PreConsultationModal.tsx` escuta esse evento com validação estrita de origem e também disponibiliza fechamento explícito permanente (*Fechar* / `Escape` / clique fora / *Abrir em nova aba*), garantindo que o visitante retorne à navegação sem bloqueios.
+O fluxo no Typebot possui script no bloco final emitindo `window.parent.postMessage({ typebotEnded: true }, "*")`. O `PreConsultationModal.tsx` valida estritamente a origem (`new URL(siteConfig.typebot.url).origin`), registra `typebot_complete` no GA4 (quando há consentimento) e mantém fechamento explícito permanente (*Fechar* / `Escape` / clique fora / *Abrir em nova aba*) para garantir saída segura em qualquer cenário.
 
 ---
 
 ## Publicação na Vercel e domínio oficial
 
-1. **Preview:** pushes na branch `feat/landing-page-preview` geram deploys automáticos de preview.
-2. **Produção:** após concluir a Fase 4 e validar as variáveis de ambiente na Vercel, realizar merge para `main`.
-3. **Domínio `www.otavionutri.com.br`:** em **Settings → Domains**, configurar `www.otavionutri.com.br` como principal e `otavionutri.com.br` com redirecionamento para `www`, garantindo HTTPS ativo e smoke test final dos fluxos em produção.
+1. **Preview:** pushes na branch `feat/landing-page-preview` geram deploys automáticos de preview no projeto `otavionutri`. As 8 variáveis de ambiente já estão cadastradas em **Preview** e **Production**.
+2. **Produção:** após concluir a Fase 4, realizar merge para `main`.
+3. **Domínio `www.otavionutri.com.br`:** já vinculado ao projeto `otavionutri` (`otavionutri.com.br` com redirect 308 para `www.otavionutri.com.br`). Após o merge para `main`, realizar o smoke test final em produção.
