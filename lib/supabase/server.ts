@@ -40,7 +40,11 @@ export async function supabaseRest<T>(
 
   const headers = new Headers(options.headers);
   headers.set("apikey", config.serviceRoleKey);
-  headers.set("Authorization", `Bearer ${config.serviceRoleKey}`);
+  // Legacy JWT service_role keys use Authorization: Bearer; new sb_secret_ keys
+  // are not JWTs and must be sent only via the apikey header.
+  if (!config.serviceRoleKey.startsWith("sb_")) {
+    headers.set("Authorization", `Bearer ${config.serviceRoleKey}`);
+  }
   headers.set("Content-Type", "application/json");
   if (options.prefer) {
     headers.set("Prefer", options.prefer);

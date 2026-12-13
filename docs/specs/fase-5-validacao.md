@@ -48,19 +48,21 @@ Executar validação técnica, normativa (ética profissional + LGPD) e funciona
 
 ## 3. Critérios de Aceite da Fase 5 (Checklist da Seção 13 da PRD)
 
-- [ ] 1. Todas as 12 seções + rodapé implementados.
-- [ ] 2. Experiência consistente e sem quebras em desktop e mobile.
-- [ ] 3. Posicionamento do acompanhamento de 90 dias claro do Hero ao CTA final.
-- [ ] 4. Todos os CTAs de WhatsApp funcionando (`+55 99 98439-2185`).
-- [ ] 5. Mensagens iniciais pré-preenchidas do WhatsApp validadas.
-- [ ] 6. Typebot acessível em modal responsivo (com comportamento de conclusão documentado).
-- [ ] 7. Newsletter persistida no Supabase e preparada para integração ESP futura.
-- [ ] 8. Formulários com validação client/server e feedback claro.
-- [ ] 9. Consentimentos granulares (e-mail e WhatsApp separados) implementados.
-- [ ] 10. Links de Política de Privacidade (`/privacidade`) e descadastro (`/descadastro`) disponíveis.
-- [ ] 11. Credenciais profissionais (Otávio Costa Garcia, CRN-11 5161, especializações) corretas.
-- [ ] 12. Site otimizado para carregamento (Core Web Vitals).
-- [ ] 13. SEO técnico (`metadata`, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD) implementado.
-- [ ] 14. Acessibilidade validada (teclado, foco, contraste, `alt`, labels, Escape).
-- [ ] 15. Zero informações fictícias de pacientes, fotos proibidas ou promessas indevidas.
-- [ ] 16. Pendências de materiais resolvidas ou substituídas por componentes preparados.
+> **Status parcial (pré-mídia da Fase 4):** Itens funcionais, SEO, LGPD/RLS, ética CFN e responsividade/acessibilidade validados em `12/12/2026`. Itens dependentes da mídia oficial (Fase 4), medição final de Core Web Vitals/contraste pós-marca e smoke test em produção (`www.otavionutri.com.br`) permanecem abertos até a conclusão da Fase 4.
+
+- [x] 1. Todas as 12 seções + rodapé implementados.
+- [x] 2. Experiência consistente e sem quebras em desktop e mobile *(validado em `375×812`, `768×1024`, `1280×800` e `1440×900`; revalidar após troca das mídias da Fase 4)*.
+- [x] 3. Posicionamento do acompanhamento de 90 dias claro do Hero ao CTA final.
+- [x] 4. Todos os CTAs de WhatsApp funcionando (`+55 99 98439-2185`).
+- [x] 5. Mensagens iniciais pré-preenchidas do WhatsApp validadas.
+- [x] 6. Typebot acessível em modal responsivo (com comportamento de conclusão documentado).
+- [x] 7. Newsletter persistida no Supabase e preparada para integração ESP futura.
+- [x] 8. Formulários com validação client/server e feedback claro.
+- [x] 9. Consentimentos granulares (e-mail e WhatsApp separados) implementados.
+- [x] 10. Links de Política de Privacidade (`/privacidade`) e descadastro (`/descadastro`) disponíveis.
+- [x] 11. Credenciais profissionais (Otávio Costa Garcia, CRN-11 5161, especializações) corretas.
+- [ ] 12. Site otimizado para carregamento (Core Web Vitals) — *aguardando fotos/prints da Fase 4 e medição final no Lighthouse*.
+- [x] 13. SEO técnico (`metadata`, Open Graph com `opengraph-image`, `sitemap.xml`, `robots.txt`, JSON-LD `Person` + `ProfessionalService`) implementado.
+- [x] 14. Acessibilidade validada pré-mídia (teclado, foco, contraste atual, `alt`, labels, `Escape`) — *revalidar contraste e `alt` após entrada do manual de marca e mídias da Fase 4*.
+- [x] 15. Zero informações fictícias de pacientes, fotos proibidas ou promessas indevidas.
+- [ ] 16. Pendências de materiais resolvidas ou substituídas por componentes preparados — *aguardando manual de marca/SVG, fotos profissionais e prints anonimizados do portal (Fase 4) + deploy em produção (`www.otavionutri.com.br`)*.

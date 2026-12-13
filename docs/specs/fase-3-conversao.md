@@ -72,8 +72,8 @@ Implementar todos os pontos de conversão e captação da landing page com segur
 ## 3. Critérios de Aceite da Fase 3
 
 - [x] Todos os botões de WhatsApp abrem `https://wa.me/5599984392185?text=...` com a mensagem correta.
-- [x] Modal do Typebot abre de forma responsiva em desktop e mobile, carrega `pre-consulta-drotavio`, fecha por botão/Escape e devolve o foco ao gatilho. *(Observação: comportamento do evento `postMessage` de conclusão automática ainda não testado até o fim do fluxo real.)*
-- [x] Newsletter implementada com API (`/api/newsletter/subscribe` e `/api/newsletter/unsubscribe`), consentimento obrigatório de e-mail, consentimento separado de WhatsApp e rota `/descadastro` *(pendente teste de gravação real no Supabase após preencher `.env.local`)*.
+- [x] Modal do Typebot abre de forma responsiva em desktop e mobile, carrega `pre-consulta-drotavio`, fecha por botão/Escape, devolve o foco ao gatilho e teve o fluxo completo validado até o fim.
+- [x] Newsletter implementada com API (`/api/newsletter/subscribe` e `/api/newsletter/unsubscribe`), consentimento obrigatório de e-mail, consentimento separado de WhatsApp e rota `/descadastro` *(testado ponta a ponta contra o Supabase: inscrição, trilha `newsletter_consent_logs` com `ip_hash`, descadastro parcial/total e bloqueio RLS)*.
 - [x] Página `/privacidade` acessível no formulário da newsletter e no rodapé.
 - [x] 12 perguntas do FAQ renderizam em accordion acessível e coerente com a PRD.
 - [x] Nenhum checkout Stripe direto na LP (`LP-27`).

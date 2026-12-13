@@ -53,6 +53,14 @@ export default function PrivacyPage() {
             esclarecimento de dúvidas e alinhamento comercial do acompanhamento de
             90 dias.
           </li>
+          <li>
+            <strong>Métricas de navegação (Google Analytics 4):</strong>{" "}
+            carregadas exclusivamente após o seu aceite no banner de
+            privacidade, para medir visualizações de página e cliques em botões
+            de contato sem envio de dados pessoais identificáveis. Você pode
+            alterar ou revogar essa opção a qualquer momento em{" "}
+            <em>Preferências de cookies</em> no rodapé.
+          </li>
         </ul>
 
         <h2>3. Consentimentos independentes e descadastro</h2>

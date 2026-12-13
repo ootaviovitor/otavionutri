@@ -32,7 +32,9 @@ export const siteConfig = {
     {
       id: "instagram",
       label: "Instagram",
-      href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? null,
+      href:
+        process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
+        "https://www.instagram.com/otavviocosta",
     },
   ] satisfies SocialLink[],
   privacy: {
@@ -46,5 +48,10 @@ export const siteConfig = {
   newsletter: {
     editorialName: null as string | null,
     providerConfigured: false,
+  },
+  analytics: {
+    gaMeasurementId:
+      process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-S42ZDPR4QT",
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() || null,
   },
 } as const;

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/config/site";
+import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -70,7 +72,11 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${cormorant.variable} ${dmSans.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <AnalyticsScripts />
+        <CookieConsentBanner />
+      </body>
     </html>
   );
 }

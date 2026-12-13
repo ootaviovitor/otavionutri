@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 interface SectionProps {
   id?: string;
   surface?: boolean;
+  reveal?: boolean;
   className?: string;
   ariaLabelledBy?: string;
   children: ReactNode;
@@ -11,6 +12,7 @@ interface SectionProps {
 export function Section({
   id,
   surface = false,
+  reveal = true,
   className = "",
   ariaLabelledBy,
   children,
@@ -24,7 +26,12 @@ export function Section({
     .join(" ");
 
   return (
-    <section id={id} className={classes} aria-labelledby={ariaLabelledBy}>
+    <section
+      id={id}
+      className={classes}
+      aria-labelledby={ariaLabelledBy}
+      data-reveal={reveal ? "" : undefined}
+    >
       <div className="container">{children}</div>
     </section>
   );

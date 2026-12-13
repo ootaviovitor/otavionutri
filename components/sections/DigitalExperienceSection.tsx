@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { digitalExperienceContent } from "@/lib/content/landing";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/Icons";
@@ -9,9 +9,31 @@ export function DigitalExperienceSection() {
   const [activeId, setActiveId] = useState<string>(
     digitalExperienceContent.tabs[0].id
   );
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeTab =
     digitalExperienceContent.tabs.find((t) => t.id === activeId) ??
     digitalExperienceContent.tabs[0];
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const tabs = digitalExperienceContent.tabs;
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + tabs.length) % tabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = tabs.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const targetTab = tabs[nextIndex];
+    setActiveId(targetTab.id);
+    tabRefs.current[nextIndex]?.focus();
+  }
 
   return (
     <Section id="portal" ariaLabelledBy="portal-heading">
@@ -27,18 +49,23 @@ export function DigitalExperienceSection() {
           role="tablist"
           aria-label="Funcionalidades do portal do paciente"
         >
-          {digitalExperienceContent.tabs.map((tab) => {
+          {digitalExperienceContent.tabs.map((tab, index) => {
             const selected = tab.id === activeTab.id;
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 id={`portal-tab-${tab.id}`}
                 type="button"
                 role="tab"
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
                 aria-controls={`portal-panel-${tab.id}`}
                 className="portal-tab"
                 onClick={() => setActiveId(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 {tab.label}
               </button>

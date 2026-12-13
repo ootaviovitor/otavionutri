@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
+import { trackEvent } from "@/lib/analytics/track";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
 
 const navItems = [
@@ -17,6 +18,7 @@ const navItems = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const whatsappUrl = buildWhatsAppUrl();
 
   useEffect(() => {
@@ -24,6 +26,7 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -64,12 +67,16 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--secondary header-cta-desktop"
+            onClick={() =>
+              trackEvent({ name: "cta_whatsapp_click", location: "header" })
+            }
           >
             WhatsApp
             <ArrowUpRightIcon />
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             className="mobile-menu-btn"
             aria-expanded={menuOpen}
@@ -102,7 +109,13 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--primary mobile-drawer__cta"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                trackEvent({
+                  name: "cta_whatsapp_click",
+                  location: "header_mobile",
+                });
+                setMenuOpen(false);
+              }}
             >
               Conversar pelo WhatsApp
               <ArrowUpRightIcon />

@@ -1,4 +1,5 @@
 import { preConsultationContent } from "@/lib/content/landing";
+import { trackEvent } from "@/lib/analytics/track";
 import { Section } from "@/components/ui/Section";
 
 interface PreConsultationSectionProps {
@@ -21,7 +22,13 @@ export function PreConsultationSection({
         <button
           type="button"
           className="btn btn--primary"
-          onClick={onOpenPreConsultation}
+          onClick={() => {
+            trackEvent({
+              name: "cta_pre_consultation_click",
+              location: "section",
+            });
+            onOpenPreConsultation();
+          }}
         >
           {preConsultationContent.ctaLabel}
         </button>

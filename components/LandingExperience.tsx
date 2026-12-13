@@ -16,12 +16,14 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { PreConsultationModal } from "@/components/modals/PreConsultationModal";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 export function LandingExperience() {
   const [preConsultOpen, setPreConsultOpen] = useState(false);
 
   return (
     <>
+      <RevealObserver />
       <a href="#conteudo-principal" className="skip-link">
         Pular para o conteúdo principal
       </a>

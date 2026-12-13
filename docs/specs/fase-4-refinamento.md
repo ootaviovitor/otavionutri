@@ -50,6 +50,6 @@ Aplicar os ativos oficiais assim que entregues (manual de marca, logotipo SVG, f
 
 - [ ] Paleta, tipografia e logotipo oficiais aplicados sem regressões de contraste.
 - [ ] Fotografias profissionais e capturas anonimizadas do portal carregando com `next/image` sem CLS.
-- [ ] Instagram e eventuais links sociais oficiais configurados no rodapé.
-- [ ] Animações discretas respeitam `prefers-reduced-motion: reduce`.
-- [ ] Todos os 6 tipos de eventos de analytics da Seção 11.8 disparando corretamente sem vazamento de PII.
+- [x] Instagram oficial (`https://www.instagram.com/otavviocosta`) configurado no rodapé e JSON-LD.
+- [x] Animações discretas respeitam `prefers-reduced-motion: reduce`.
+- [x] Camada de analytics GA4 (`G-S42ZDPR4QT`) + banner de consentimento LGPD com os eventos da Seção 11.8 configurados sem vazamento de PII.

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { heroContent } from "@/lib/content/landing";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
+import { trackEvent } from "@/lib/analytics/track";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
 interface HeroSectionProps {
@@ -25,6 +26,9 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--primary"
+              onClick={() =>
+                trackEvent({ name: "cta_whatsapp_click", location: "hero" })
+              }
             >
               {heroContent.primaryCta}
               <ArrowUpRightIcon />
@@ -32,7 +36,13 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
             <button
               type="button"
               className="btn btn--secondary"
-              onClick={onOpenPreConsultation}
+              onClick={() => {
+                trackEvent({
+                  name: "cta_pre_consultation_click",
+                  location: "hero",
+                });
+                onOpenPreConsultation();
+              }}
             >
               {heroContent.secondaryCta}
             </button>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
+import { CookiePreferencesButton } from "@/components/analytics/CookiePreferencesButton";
+import { TrackedAnchor } from "@/components/analytics/TrackedAnchor";
 
 export function SiteFooter() {
   const whatsappUrl = buildWhatsAppUrl();
@@ -19,24 +21,32 @@ export function SiteFooter() {
           </div>
 
           <nav className="footer-links" aria-label="Links institucionais">
-            <a
+            <TrackedAnchor
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
+              analyticsEvent={{
+                name: "cta_whatsapp_click",
+                location: "footer",
+              }}
             >
               WhatsApp ({siteConfig.contact.whatsappDisplay})
-            </a>
+            </TrackedAnchor>
             {activeSocials.map((item) => (
-              <a
+              <TrackedAnchor
                 key={item.id}
                 href={item.href!}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-link"
+                analyticsEvent={{
+                  name: "outbound_social_click",
+                  network: item.id,
+                }}
               >
                 {item.label}
-              </a>
+              </TrackedAnchor>
             ))}
             <Link href={siteConfig.privacy.path} className="footer-link">
               Política de Privacidade
@@ -44,6 +54,7 @@ export function SiteFooter() {
             <Link href={siteConfig.privacy.unsubscribePath} className="footer-link">
               Descadastro da Newsletter
             </Link>
+            <CookiePreferencesButton />
           </nav>
         </div>
 

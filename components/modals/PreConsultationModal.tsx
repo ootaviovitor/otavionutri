@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/config/site";
 import { preConsultationContent } from "@/lib/content/landing";
+import { trackEvent } from "@/lib/analytics/track";
 import { Modal } from "@/components/ui/Modal";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
@@ -16,12 +17,16 @@ export function PreConsultationModal({
   onClose,
 }: PreConsultationModalProps) {
   const [flowCompleted, setFlowCompleted] = useState(false);
+  const completedTrackedRef = useRef(false);
 
   useEffect(() => {
     if (!open) {
       setFlowCompleted(false);
+      completedTrackedRef.current = false;
       return;
     }
+
+    trackEvent({ name: "typebot_open" });
 
     const handleTypebotMessage = (event: MessageEvent) => {
       if (!event.origin.includes("typebot.co")) return;
@@ -34,6 +39,10 @@ export function PreConsultationModal({
           ("name" in data && data.name === "typebot-ended"))
       ) {
         setFlowCompleted(true);
+        if (!completedTrackedRef.current) {
+          completedTrackedRef.current = true;
+          trackEvent({ name: "typebot_complete" });
+        }
       }
     };
 

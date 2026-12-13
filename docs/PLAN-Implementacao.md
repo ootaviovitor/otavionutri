@@ -4,8 +4,10 @@
 **Stack:** Next.js 16.4.6 (App Router) · React 19.3.1 · TypeScript · CSS com Tokens · Supabase (Postgres + RLS)  
 **Domínio oficial:** `https://www.otavionutri.com.br`  
 **WhatsApp configurado:** `+55 99 98439-2185` (`https://wa.me/5599984392185`)  
-**Typebot pré-consulta:** `https://typebot.co/pre-consulta-drotavio`  
-**Pendências registradas:** Instagram oficial e Manual de Identidade Visual (cores/tipografia/logo finais, fotos profissionais e capturas anonimizadas do portal).
+**Typebot pré-consulta:** `https://typebot.co/pre-consulta-drotavio` (fluxo completo validado)  
+**Instagram configurado:** `https://www.instagram.com/otavviocosta`  
+**GA4 configurado:** `G-S42ZDPR4QT` (com consentimento LGPD)  
+**Pendências registradas:** Manual de Identidade Visual (cores/tipografia/logo SVG finais, fotos profissionais e capturas anonimizadas do portal).
 
 ---
 
@@ -91,7 +93,7 @@ Executar no Supabase SQL Editor **nesta ordem exata**:
 
 - [x] **FASE 1 — Fundação** ([spec](./specs/fase-1-fundacao.md)) — *Concluída em: 12/12/2026*
 - [x] **FASE 2 — Construção Visual** ([spec](./specs/fase-2-construcao-visual.md)) — *Concluída em: 12/12/2026 (slots preparados para mídia da Fase 4)*
-- [x] **FASE 3 — Conversão, Typebot e Newsletter/LGPD** ([spec](./specs/fase-3-conversao.md)) — *Concluída em: 12/12/2026 (teste real de escrita no Supabase depende de `.env.local` preenchido; callback `onEnd` do iframe Typebot aguarda teste de fluxo completo)*
+- [x] **FASE 3 — Conversão, Typebot e Newsletter/LGPD** ([spec](./specs/fase-3-conversao.md)) — *Concluída em: 12/12/2026 (Supabase e fluxo completo do Typebot validados)*
 - [ ] **FASE 4 — Refinamento, Marca Oficial e Analytics** ([spec](./specs/fase-4-refinamento.md)) — *Concluída em: ____/____/______*
 - [ ] **FASE 5 — Validação, Compliance e Publicação** ([spec](./specs/fase-5-validacao.md)) — *Concluída em: ____/____/______*
 

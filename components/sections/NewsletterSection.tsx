@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { newsletterContent } from "@/lib/content/landing";
 import { formatBrazilPhoneMask } from "@/lib/utils/phone";
+import { trackEvent } from "@/lib/analytics/track";
 import { Section } from "@/components/ui/Section";
 
 type FormStatus =
@@ -90,6 +91,12 @@ export function NewsletterSection() {
         });
         return;
       }
+
+      trackEvent({
+        name: "newsletter_subscribe",
+        email_channel: true,
+        whatsapp_channel: Boolean(hasWhatsappDigits && whatsappConsent),
+      });
 
       setStatus({
         kind: "success",
