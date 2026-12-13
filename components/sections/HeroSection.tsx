@@ -1,0 +1,71 @@
+import Image from "next/image";
+import { heroContent } from "@/lib/content/landing";
+import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
+
+interface HeroSectionProps {
+  onOpenPreConsultation: () => void;
+}
+
+export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
+  const whatsappUrl = buildWhatsAppUrl();
+
+  return (
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="container hero__grid">
+        <div>
+          <h1 id="hero-heading" className="hero__title">
+            {heroContent.headline}
+          </h1>
+          <p className="hero__subtitle">{heroContent.subheadline}</p>
+
+          <div className="hero__actions">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary"
+            >
+              {heroContent.primaryCta}
+              <ArrowUpRightIcon />
+            </a>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={onOpenPreConsultation}
+            >
+              {heroContent.secondaryCta}
+            </button>
+          </div>
+
+          <div className="hero__meta">
+            <span>{heroContent.credentialsLine}</span>
+            <span>Hipertrofia · Redução de gordura · Recomposição corporal</span>
+          </div>
+        </div>
+
+        <div className="hero__visual">
+          <div className="media-slot media-slot--hero">
+            <Image
+              src="/images/simbolo-nutri.png"
+              alt="Símbolo profissional de Otávio Costa Garcia"
+              width={2001}
+              height={1601}
+              className="media-slot__mark"
+              priority
+              sizes="(min-width: 60rem) 32vw, 90vw"
+            />
+            <div className="media-slot__caption">
+              <span className="media-slot__title">
+                Acompanhamento Nutricional de 90 Dias
+              </span>
+              <span className="media-slot__note">
+                Espaço reservado para fotografia editorial oficial (Fase 4).
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

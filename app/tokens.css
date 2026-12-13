@@ -1,43 +1,49 @@
 :root {
-  color-scheme: light dark;
-
-  --stage-paper: light-dark(#eae8e4, #181612);
-  --stage-ink: light-dark(#14100b, #f8efe1);
-  --stage-ink-soft: light-dark(#514b42, #cabead);
-  --stage-rule: light-dark(#c9c1b6, #42382d);
-  --stage-selection: light-dark(#f2c67f, #ffcf5c);
-  --stage-selection-ink: #201407;
-  --theme-control-surface: light-dark(#e2ddd5, #221f1a);
-  --theme-control-ink: light-dark(#6f6458, #a89d8d);
-  --theme-control-active: light-dark(#f5f1eb, #353027);
-
-  --cta-ink: light-dark(#fff6e9, #231605);
-  --cta-start: light-dark(#24221f, #ffe57d);
-  --cta-end: light-dark(#0d0c0b, #ffb62f);
-  --cta-edge-light: light-dark(#323232, #fff0a2);
-  --cta-edge-dark: light-dark(#0d0c0b, #b97516);
-  --cta-reflection: rgb(255 255 234 / 0.88);
-  --cta-edge-reflection: #fffcec;
-  --cta-shadow: light-dark(rgb(27 19 10 / 0.3), rgb(227 132 13 / 0.34));
-  --cta-icon-fill: light-dark(rgb(255 242 221 / 0.09), rgb(119 66 8 / 0.16));
-
-  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --text-xs: 0.8125rem;
-  --dur-short: 220ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --cta-reflection-content: "";
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --cta-reflection-content: "";
-  }
+  /* Paleta escura preliminar (PRD Seção 10.3) */
+  --bg-canvas: #09090b;
+  --bg-charcoal: #101014;
+  --bg-surface: #16161b;
+  --bg-elevated: #1e1e25;
+
+  --border-subtle: #26262f;
+  --border-strong: #3a3a46;
+  --border-accent: rgba(197, 155, 95, 0.36);
+
+  /* Tipografia & Contraste WCAG AA+ */
+  --text-primary: #f3efe6;
+  --text-secondary: #b8b0a3;
+  --text-muted: #928a7e;
+
+  /* Acentos Champagne & Bronze */
+  --accent-champagne: #e6d8c0;
+  --accent-bronze: #c59b5f;
+  --accent-bronze-hover: #d6ae73;
+  --accent-bronze-tint: rgba(197, 155, 95, 0.12);
+  --accent-ink: #120e08;
+
+  /* Estados */
+  --status-success: #7eb896;
+  --status-success-bg: rgba(126, 184, 150, 0.12);
+  --status-error: #e38c80;
+  --status-error-bg: rgba(227, 140, 128, 0.12);
+
+  /* Tipografia */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Escala e ritmo */
+  --container-max: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 8.5vw, 7.5rem);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Movimento */
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

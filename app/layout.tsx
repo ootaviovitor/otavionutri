@@ -1,47 +1,75 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
-import { themeBootstrap } from "@/lib/theme";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { siteConfig } from "@/lib/config/site";
 import "./globals.css";
 
-const sans = DM_Sans({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const siteUrl = "https://www.otavionutri.com.br";
-const title = "Otávio Costa Garcia · Nutricionista Esportivo";
-const description =
-  "O site está em manutenção. Enquanto isso, fale sobre seus objetivos com o nutricionista Otávio Costa Garcia e faça sua pré-consulta gratuita.";
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const pageTitle =
+  "Otávio Costa Garcia · Nutricionista Esportivo | Acompanhamento de 90 Dias";
+const pageDescription =
+  "Acompanhamento nutricional individualizado de 90 dias para hipertrofia, redução de gordura e recomposição corporal. Consulta online, planejamento em até 24h, portal do paciente e check-ins quinzenais. CRN-11 5161.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
+  metadataBase: new URL(siteConfig.brand.domain),
+  title: {
+    default: pageTitle,
+    template: "%s · Otávio Costa Garcia | Nutricionista",
+  },
+  description: pageDescription,
+  keywords: [
+    "nutricionista",
+    "nutrição esportiva",
+    "acompanhamento nutricional",
+    "hipertrofia",
+    "redução de gordura",
+    "recomposição corporal",
+    "nutricionista online",
+    "Otávio Costa Garcia",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: siteUrl,
-    siteName: "Otávio Costa Garcia",
-    title,
-    description,
+    url: siteConfig.brand.domain,
+    siteName: `${siteConfig.brand.name} · ${siteConfig.brand.role}`,
+    title: pageTitle,
+    description: pageDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={sans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-      </head>
+    <html
+      lang="pt-BR"
+      className={`${cormorant.variable} ${dmSans.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
