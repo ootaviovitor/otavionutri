@@ -13,6 +13,16 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
 
   return (
     <section className="hero" aria-labelledby="hero-heading">
+      <Image
+        src="/images/simbolo-nutri.png"
+        alt=""
+        width={480}
+        height={384}
+        sizes="(min-width: 60rem) 38vw, 22rem"
+        className="hero__watermark"
+        priority
+        aria-hidden="true"
+      />
       <div className="container hero__grid">
         <div>
           <h1 id="hero-heading" className="hero__title">

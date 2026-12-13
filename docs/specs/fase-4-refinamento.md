@@ -48,7 +48,8 @@ Aplicar os ativos oficiais assim que entregues (manual de marca, logotipo SVG, f
 
 ## 3. Critérios de Aceite da Fase 4
 
-- [ ] Paleta, tipografia e logotipo oficiais aplicados sem regressões de contraste.
+- [x] Paleta e tipografia oficiais (Manual v1.0: `Sora` + `Inter`, Bronze `#CC8F46`, Champagne `#E8C48F`, `#0E0E11`/`#16161B`/`#1E1E24`/`#2E2E38`/`#F2EDE6`/`#B8B2A7`) aplicadas sem regressões de contraste (`100/100` Accessibility).
+- [ ] Logotipo vetorial `.svg` oficial *(aplicado `public/images/simbolo-nutri.png` `2001×1601` sem recoloração, `/icon` e `/apple-icon` com respiro >= 18% e `/opengraph-image`; aguardando arquivo `.svg` vetorial)*.
 - [ ] Fotografias profissionais e capturas anonimizadas do portal carregando com `next/image` sem CLS.
 - [x] Instagram oficial (`https://www.instagram.com/otavviocosta`) configurado no rodapé e JSON-LD.
 - [x] Animações discretas respeitam `prefers-reduced-motion: reduce`.

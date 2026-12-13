@@ -21,29 +21,29 @@ export function PillarsDiagram() {
           cy="190"
           r="128"
           fill="none"
-          stroke="#26262f"
+          stroke="#2E2E38"
           strokeWidth="1.5"
           strokeDasharray="4 6"
         />
-        <line x1="230" y1="54" x2="230" y2="128" stroke="#c59b5f" strokeOpacity="0.45" strokeWidth="1.25" />
-        <line x1="230" y1="252" x2="230" y2="326" stroke="#c59b5f" strokeOpacity="0.45" strokeWidth="1.25" />
-        <line x1="86" y1="190" x2="158" y2="190" stroke="#c59b5f" strokeOpacity="0.45" strokeWidth="1.25" />
-        <line x1="302" y1="190" x2="374" y2="190" stroke="#c59b5f" strokeOpacity="0.45" strokeWidth="1.25" />
+        <line x1="230" y1="54" x2="230" y2="128" stroke="#CC8F46" strokeOpacity="0.5" strokeWidth="1.25" />
+        <line x1="230" y1="252" x2="230" y2="326" stroke="#CC8F46" strokeOpacity="0.5" strokeWidth="1.25" />
+        <line x1="86" y1="190" x2="158" y2="190" stroke="#CC8F46" strokeOpacity="0.5" strokeWidth="1.25" />
+        <line x1="302" y1="190" x2="374" y2="190" stroke="#CC8F46" strokeOpacity="0.5" strokeWidth="1.25" />
 
         {/* Núcleo central */}
         <circle
           cx="230"
           cy="190"
           r="68"
-          fill="#16161b"
-          stroke="#c59b5f"
+          fill="#16161B"
+          stroke="#CC8F46"
           strokeWidth="1.5"
         />
         <text
           x="230"
           y="182"
           textAnchor="middle"
-          fill="#f3efe6"
+          fill="#F2EDE6"
           fontSize="14"
           fontWeight="600"
         >
@@ -53,7 +53,7 @@ export function PillarsDiagram() {
           x="230"
           y="200"
           textAnchor="middle"
-          fill="#f3efe6"
+          fill="#F2EDE6"
           fontSize="14"
           fontWeight="600"
         >
@@ -63,7 +63,7 @@ export function PillarsDiagram() {
           x="230"
           y="219"
           textAnchor="middle"
-          fill="#928a7e"
+          fill="#B8B2A7"
           fontSize="11"
         >
           + Contexto pessoal
@@ -76,11 +76,11 @@ export function PillarsDiagram() {
           width="128"
           height="42"
           rx="10"
-          fill="#101014"
-          stroke="#3a3a46"
+          fill="#0E0E11"
+          stroke="#2E2E38"
           strokeWidth="1.25"
         />
-        <text x="230" y="44" textAnchor="middle" fill="#e6d8c0" fontSize="13.5" fontWeight="500">
+        <text x="230" y="44" textAnchor="middle" fill="#E8C48F" fontSize="13.5" fontWeight="500">
           Sono
         </text>
 
@@ -91,11 +91,11 @@ export function PillarsDiagram() {
           width="124"
           height="42"
           rx="10"
-          fill="#101014"
-          stroke="#3a3a46"
+          fill="#0E0E11"
+          stroke="#2E2E38"
           strokeWidth="1.25"
         />
-        <text x="386" y="195" textAnchor="middle" fill="#e6d8c0" fontSize="13.5" fontWeight="500">
+        <text x="386" y="195" textAnchor="middle" fill="#E8C48F" fontSize="13.5" fontWeight="500">
           Hidratação
         </text>
 
@@ -106,11 +106,11 @@ export function PillarsDiagram() {
           width="128"
           height="42"
           rx="10"
-          fill="#101014"
-          stroke="#3a3a46"
+          fill="#0E0E11"
+          stroke="#2E2E38"
           strokeWidth="1.25"
         />
-        <text x="230" y="346" textAnchor="middle" fill="#e6d8c0" fontSize="13.5" fontWeight="500">
+        <text x="230" y="346" textAnchor="middle" fill="#E8C48F" fontSize="13.5" fontWeight="500">
           Alimentação
         </text>
 
@@ -121,11 +121,11 @@ export function PillarsDiagram() {
           width="128"
           height="42"
           rx="10"
-          fill="#101014"
-          stroke="#3a3a46"
+          fill="#0E0E11"
+          stroke="#2E2E38"
           strokeWidth="1.25"
         />
-        <text x="76" y="195" textAnchor="middle" fill="#e6d8c0" fontSize="13.5" fontWeight="500">
+        <text x="76" y="195" textAnchor="middle" fill="#E8C48F" fontSize="13.5" fontWeight="500">
           Atividade física
         </text>
       </svg>
