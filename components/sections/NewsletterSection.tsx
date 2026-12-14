@@ -14,7 +14,13 @@ type FormStatus =
   | { kind: "success"; message: string; unsubscribeUrl?: string }
   | { kind: "error"; message: string };
 
-export function NewsletterSection() {
+interface NewsletterSectionProps {
+  editorialBelowHeading?: boolean;
+}
+
+export function NewsletterSection({
+  editorialBelowHeading = false,
+}: NewsletterSectionProps = {}) {
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [emailConsent, setEmailConsent] = useState(false);
@@ -121,7 +127,7 @@ export function NewsletterSection() {
     <Section id="newsletter" surface ariaLabelledBy="newsletter-heading">
       <div className="newsletter-wrap">
         <div>
-          {siteConfig.newsletter.editorialName ? (
+          {!editorialBelowHeading && siteConfig.newsletter.editorialName ? (
             <p className="newsletter-eyebrow">
               {siteConfig.newsletter.editorialName}
             </p>
@@ -129,7 +135,14 @@ export function NewsletterSection() {
           <h2 id="newsletter-heading" className="section-title">
             {newsletterContent.heading}
           </h2>
-          <p className="section-lead">{newsletterContent.description}</p>
+          <p className="section-lead">
+            {editorialBelowHeading && siteConfig.newsletter.editorialName ? (
+              <>
+                <strong>{siteConfig.newsletter.editorialName}</strong> —{" "}
+              </>
+            ) : null}
+            {newsletterContent.description}
+          </p>
         </div>
 
         <form className="newsletter-form" onSubmit={handleSubmit} noValidate>

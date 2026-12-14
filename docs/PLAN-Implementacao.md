@@ -17,8 +17,8 @@
 
 1. **Repositório único de implementação:** `D:\Criação\Code\otavio-nutri`, evoluindo a página atual de manutenção para a Landing Page completa sem adicionar frameworks CSS ou bibliotecas pesadas desnecessárias (preservando Core Web Vitals).
 2. **Direção visual provisória:** Paleta escura preliminar da PRD (**Preto, Carvão, Grafite, Cinza profundo, Champagne e Bronze/Dourado envelhecido**) isolada em `app/tokens.css`, permitindo trocar para a identidade oficial na **Fase 4** alterando apenas tokens e fontes.
-3. **Configurabilidade & Regra Ética de Preço:** Todos os parâmetros comerciais/operacionais centralizados em `lib/config/`. O valor-base (`R$ 1.200,00`) permanece oculto na interface (`showPublicPrice: false`) até validação normativa (Seções 4.3, 8.3 e 12 da PRD). Nenhum checkout ocorre na LP (`LP-27`).
-4. **Persistência no Supabase (`supabase/`):** Modelada exclusivamente para **Newsletter, Consentimento LGPD granular (e-mail e WhatsApp separados), Trilha de Auditoria e Descadastro por token**, com RLS bloqueando leitura pública (`anon`/`authenticated`) e todo acesso via Route Handlers server-side.
+3. **Configurabilidade & Regra Ética de Preço:** Todos os parâmetros comerciais/operacionais centralizados em `lib/config/`. Na LP principal (`/`), o valor-base (`R$ 1.200,00`) permanece oculto (`showPublicPrice: false`) e nenhum checkout ocorre diretamente na LP (`LP-27`). Na campanha secundária autônoma `/start-2027` ([PRD-Start-2027.md](./PRD-Start-2027.md)), o checkout embutido Stripe (`ui_mode: "form"`) é exibido sob clique após configuração das variáveis e preços oficiais.
+4. **Persistência no Supabase (`supabase/`):** Modelada para **Newsletter, Consentimento LGPD granular (e-mail e WhatsApp separados), Trilha de Auditoria e Descadastro por token** (`001`..`004`), além da **matrícula confirmada do Projeto Start 2027 via webhook da Stripe** (`005`), sempre com RLS bloqueando leitura pública (`anon`/`authenticated`) e todo acesso via Route Handlers server-side.
 
 ---
 
@@ -30,7 +30,8 @@ Executar no Supabase SQL Editor **nesta ordem exata**:
 2. [`supabase/002_newsletter_subscribers.sql`](../supabase/002_newsletter_subscribers.sql) — Tabela `newsletter_subscribers` com validação de formato, consentimentos separados, tokens e metadados para ESP futuro.
 3. [`supabase/003_newsletter_consent_logs.sql`](../supabase/003_newsletter_consent_logs.sql) — Tabela imutável `newsletter_consent_logs` para auditoria LGPD (IP apenas via hash).
 4. [`supabase/004_rls_and_security.sql`](../supabase/004_rls_and_security.sql) — RLS estrito, revogação de privilégios públicos e funções `unsubscribe_newsletter_by_token` e `purge_expired_pending_subscribers`.
-5. Guia de execução e variáveis `.env`: [`supabase/README.md`](../supabase/README.md).
+5. [`supabase/005_start2027_enrollments.sql`](../supabase/005_start2027_enrollments.sql) — Tabelas `start2027_enrollments` e `start2027_webhook_events` com RLS estrito para persistência idempotente dos inscritos pagos do `/start-2027` via webhook Stripe.
+6. Guia de execução e variáveis `.env`: [`supabase/README.md`](../supabase/README.md) (e [`STRIPE_INTEGRATION_TODO.md`](../STRIPE_INTEGRATION_TODO.md) para o checkout).
 
 ---
 

@@ -53,8 +53,19 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Contato direto pelo WhatsApp:</strong> utilizado para
-            esclarecimento de dúvidas e alinhamento comercial do acompanhamento de
-            90 dias.
+            esclarecimento de dúvidas e alinhamento comercial do acompanhamento
+            nutricional.
+          </li>
+          <li>
+            <strong>Pagamentos via Stripe:</strong> quando uma oferta inclui
+            checkout embutido na página ou envio de link de pagamento pela
+            Stripe, os dados financeiros e de cartão são tratados diretamente no
+            ambiente seguro e criptografado da Stripe, sem armazenamento de
+            dados de cartão neste servidor. Para confirmar a matrícula e
+            organizar o acesso à turma, armazenamos apenas os dados mínimos de
+            confirmação recebidos via webhook oficial da Stripe (nome, e-mail,
+            identificadores da transação, valor e status de pagamento) em banco
+            com acesso restrito.
           </li>
           <li>
             <strong>Métricas de navegação (Google Analytics 4):</strong>{" "}

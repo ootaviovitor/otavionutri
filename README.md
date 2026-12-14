@@ -28,32 +28,45 @@ Outros comandos:
 
 ```text
 app/
-  page.tsx                        ← LP principal + JSON-LD (Person + ProfessionalService)
+  page.tsx                        ← LP principal (/) + JSON-LD (Person + ProfessionalService)
   layout.tsx                      ← fontes Google, metadados SEO, Open Graph, Analytics + Banner LGPD
   opengraph-image.tsx             ← geração estática de og:image (1200×630)
   privacidade/page.tsx            ← Política de Privacidade (LGPD)
   descadastro/page.tsx            ← Autoatendimento de revogação por token
   robots.ts / sitemap.ts          ← rastreamento e indexação
-  api/newsletter/subscribe/       ← cadastro granular (e-mail + WhatsApp opcional) + trilha de auditoria
-  api/newsletter/unsubscribe/     ← revogação parcial/total via RPC no Supabase
+  start-2027/                     ← campanha Projeto Start 2027 (tema claro isolado + checkout embutido)
+    obrigado/page.tsx             ← página de retorno pós-pagamento Stripe (noindex)
+  api/
+    create-checkout-session/      ← criação de sessão Stripe (ui_mode: "form", mode: "payment")
+    webhooks/stripe/              ← webhook assinado persistindo inscritos pagos no Supabase
+    newsletter/subscribe/         ← cadastro granular (e-mail + WhatsApp opcional) + trilha de auditoria
+    newsletter/unsubscribe/       ← revogação parcial/total via RPC no Supabase
   tokens.css / base.css / globals.css
 components/
   LandingExperience.tsx           ← orquestração das 12 seções + modal de pré-consulta
-  sections/                       ← Hero, Contexto, Proposta, Metodologia, Portal, Jornada, Orientação Zero, Sobre, Pré-consulta, FAQ, CTA Final, Newsletter
+  sections/                       ← seções da LP principal + Newsletter compartilhada
+  start2027/                      ← seções da campanha + StartCheckoutPanel expansível Stripe
   analytics/                      ← GA4/GTM condicionado ao aceite LGPD e banner de cookies
   modals/PreConsultationModal.tsx ← modal acessível com Typebot carregado sob demanda
 lib/
   config/site.ts                  ← marca, CRN, WhatsApp, Typebot, Instagram, GA4 e política de privacidade
   config/offer.ts                 ← parâmetros do acompanhamento de 90 dias (preço oculto por padrão)
+  config/start2027.ts             ← parâmetros da campanha Projeto Start 2027
   content/landing.ts              ← textos editoriais das 12 seções e 12 perguntas do FAQ
+  content/start2027.ts            ← textos editoriais e FAQ do Projeto Start 2027
+  stripe/server.ts                ← cliente Stripe server-only, validação de chaves e resolução de origem
+  stripe/enrollments.ts           ← idempotência de webhooks e upsert de inscritos pagos no Supabase
   analytics/                      ← consent.ts e track.ts (sem envio de PII)
   supabase/server.ts              ← cliente REST server-only (SERVICE_ROLE_KEY)
 supabase/
-  001..004_*.sql                  ← schema, logs de consentimento LGPD, RLS estrito e funções RPC
+  001..004_*.sql                  ← schema newsletter, logs LGPD, RLS estrito e funções RPC
+  005_start2027_enrollments.sql   ← inscritos pagos do Start 2027 + idempotência de webhooks
 docs/
-  PRD-LP-Otavio.md                ← documento normativo do produto
+  PRD-LP-Otavio.md                ← documento normativo da LP principal (/)
+  PRD-Start-2027.md               ← documento normativo da campanha /start-2027
   PLAN-Implementacao.md           ← plano mestre e controle de fases
-  specs/                          ← especificações das Fases 1 a 5
+  specs/                          ← especificações das Fases 1 a 5 e start-2027-specs.md
+STRIPE_INTEGRATION_TODO.md        ← guia único das pendências e setup do checkout Stripe
 ```
 
 ---
@@ -69,6 +82,7 @@ Consulte [`.env.example`](./.env.example). Em produção/preview na Vercel, conf
 - `NEXT_PUBLIC_INSTAGRAM_URL` (padrão: `https://www.instagram.com/otavviocosta`)
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` (padrão: `G-S42ZDPR4QT`) e opcionalmente `NEXT_PUBLIC_GTM_ID`
 - `NEXT_PUBLIC_SHOW_PUBLIC_PRICE` (`false` por padrão conforme regra ética da PRD)
+- Para o checkout embutido da campanha `/start-2027` (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_START_2027_PRICE_ID`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_START_2027_*`), consulte [`STRIPE_INTEGRATION_TODO.md`](./STRIPE_INTEGRATION_TODO.md).
 
 ---
 

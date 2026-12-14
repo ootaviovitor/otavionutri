@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteConfig.brand.domain}/start-2027`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.brand.domain}${siteConfig.privacy.path}`,
       lastModified: new Date(),
       changeFrequency: "monthly",

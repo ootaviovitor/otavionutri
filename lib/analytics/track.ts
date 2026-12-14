@@ -8,13 +8,23 @@ export type WhatsAppCtaLocation =
   | "header"
   | "header_mobile"
   | "final_cta"
-  | "footer";
+  | "footer"
+  | "start2027_hero"
+  | "start2027_offer"
+  | "start2027_final_cta";
 
 export type PreConsultationCtaLocation = "hero" | "section";
 
 export type AnalyticsEvent =
   | { name: "page_view"; path: string }
   | { name: "cta_whatsapp_click"; location: WhatsAppCtaLocation }
+  | {
+      name: "cta_checkout_click";
+      campaign: "start-2027";
+      location: "offer" | "final_cta";
+    }
+  | { name: "checkout_form_ready"; campaign: "start-2027" }
+  | { name: "checkout_confirm_attempt"; campaign: "start-2027" }
   | { name: "cta_pre_consultation_click"; location: PreConsultationCtaLocation }
   | { name: "typebot_open" }
   | { name: "typebot_complete" }

@@ -10,6 +10,7 @@ Execute os arquivos exatamente na ordem numérica abaixo (via **Supabase SQL Edi
 2. `002_newsletter_subscribers.sql` — Tabela `public.newsletter_subscribers` (e-mail obrigatório, WhatsApp opcional em formato E.164, consentimentos granulares separados, tokens de confirmação/descadastro e metadados para ESP futuro).
 3. `003_newsletter_consent_logs.sql` — Tabela imutável `public.newsletter_consent_logs` para auditoria de consentimentos e revogações.
 4. `004_rls_and_security.sql` — Ativação de RLS, bloqueio de leitura/escrita direta por `anon`/`authenticated`, funções `unsubscribe_newsletter_by_token` e `purge_expired_pending_subscribers`.
+5. `005_start2027_enrollments.sql` — Tabelas `public.start2027_enrollments` e `public.start2027_webhook_events` com RLS estrito para persistir de forma idempotente os inscritos pagos do Projeto Start 2027 via webhook da Stripe.
 
 ## Variáveis de ambiente esperadas na aplicação Next.js
 
