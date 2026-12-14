@@ -22,7 +22,7 @@ export function StartOfferSection() {
     checkout.installmentsDisplay &&
     checkout.installmentsDisplay !== checkout.priceDisplay
       ? checkout.installmentsDisplay
-      : null;
+      : checkout.paymentTypeSummary;
 
   return (
     <Section id="inscricao" surface ariaLabelledBy="start-offer-heading">

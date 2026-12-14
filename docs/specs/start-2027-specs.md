@@ -11,13 +11,13 @@
 ### 1.1. Módulos `lib/config/start2027.ts` e `lib/stripe/server.ts`
 Centralizam os dados comerciais e a integração Stripe da campanha (exclusiva de `/start-2027`):
 - `project`: nome (`Projeto Start 2027`), slug (`/start-2027`), `durationDays: 45`, `04 de janeiro de 2027` a `17 de fevereiro de 2027`, prazo até `03 de janeiro de 2027`, regra de vagas limitadas.
-- `checkout`: `priceDisplay`, `installmentsDisplay`, `installmentsNote` (`NEXT_PUBLIC_START_2027_*`) e `publishableKey` (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`).
+- `checkout`: `priceDisplay`, `installmentsDisplay`, `paymentTypeSummary` e `installmentsNote` (`NEXT_PUBLIC_START_2027_*`), comunicando pagamento único à vista (sem parcelamento), e `publishableKey` (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`).
 - Server-only (`lib/stripe/server.ts`): instancia `Stripe` com `STRIPE_SECRET_KEY` (API `2026-11-18.endive`, `>= 2026-03-25.dahlia`), lê `STRIPE_START_2027_PRICE_ID` e `STRIPE_WEBHOOK_SECRET`, e verifica se todas as chaves são reais (não placeholders).
 - `contact`: `whatsappQuestionMessage` específica para dúvidas prévias sobre o Projeto Start 2027.
 
 ### 1.2. Comportamento da UI quando variáveis de checkout ainda não estão definidas
 Para cumprir estritamente a regra de **"zero números inventados na interface"**:
-- **Quando as chaves reais da Stripe (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_START_2027_PRICE_ID`) e `priceDisplay` estão configuradas:** o bloco `#inscricao` exibe valor, condições de parcelamento, nota transparente de encargos e botão **"Garantir minha vaga agora"**, que ao ser clicado expande dentro do próprio card o formulário embutido da Stripe (`ui_mode: "form"`, `stripe.initCheckoutFormSdk`).
+- **Quando as chaves reais da Stripe (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_START_2027_PRICE_ID`) e `priceDisplay` estão configuradas:** o bloco `#inscricao` exibe valor à vista (deixando explícito que não há parcelamento), nota transparente de pagamento e botão **"Garantir minha vaga agora"**, que ao ser clicado expande dentro do próprio card o formulário embutido da Stripe (`ui_mode: "form"`, `stripe.initCheckoutFormSdk`).
 - **Quando a configuração Stripe ou `priceDisplay` ainda está pendente/placeholder:** nunca exibir `R$ XXX` ou abrir formulário quebrado. Exibir estado informativo transparente (*"Condições de investimento e inscrição online em ativação para a turma de 04/01/2027"*) e CTA encaminhando dúvidas/reserva ao WhatsApp oficial.
 
 ### 1.3. Backend Stripe e Persistência no Supabase

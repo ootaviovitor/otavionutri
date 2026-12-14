@@ -27,9 +27,10 @@ export const start2027Config = {
     priceDisplay: process.env.NEXT_PUBLIC_START_2027_PRICE_DISPLAY?.trim() || null,
     installmentsDisplay:
       process.env.NEXT_PUBLIC_START_2027_INSTALLMENTS_DISPLAY?.trim() || null,
+    paymentTypeSummary: "Pagamento único à vista (sem parcelamento)",
     installmentsNote:
       process.env.NEXT_PUBLIC_START_2027_INSTALLMENTS_NOTE?.trim() ||
-      "Opções de parcelamento disponíveis diretamente no formulário seguro da Stripe; eventuais encargos são exibidos antes da confirmação do pagamento.",
+      "Pagamento único à vista no valor integral (não há opção de parcelamento). As formas de pagamento habilitadas são exibidas diretamente no formulário seguro da Stripe.",
   },
   contact: {
     whatsappQuestionMessage:

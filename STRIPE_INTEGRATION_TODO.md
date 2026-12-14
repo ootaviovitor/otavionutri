@@ -25,7 +25,7 @@ Os campos abaixo precisam das credenciais e identificadores reais no arquivo `.e
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | `# NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...` | Chave publicável (`pk_test_...` ou `pk_live_...`) correspondente ao mesmo ambiente da `STRIPE_SECRET_KEY`. |
 | `STRIPE_WEBHOOK_SECRET` | `# STRIPE_WEBHOOK_SECRET=whsec_...` | Segredo de assinatura do endpoint `/api/webhooks/stripe` (`stripe listen` em dev ou Dashboard Workbench Webhooks em produção). |
 | `NEXT_PUBLIC_START_2027_PRICE_DISPLAY` | vazio | Texto público do preço à vista exibido no card `#inscricao` (ex.: `R$ ...`) antes de expandir o formulário. |
-| `NEXT_PUBLIC_START_2027_INSTALLMENTS_DISPLAY` | vazio | Texto opcional das condições de parcelamento exibido abaixo do preço no card `#inscricao`. |
+| `NEXT_PUBLIC_START_2027_INSTALLMENTS_DISPLAY` | opcional (omitido em `Production`) | Só preencher se houver texto complementar; quando omitido ou igual ao preço, a interface exibe automaticamente `"Pagamento único à vista (sem parcelamento)"`. |
 
 > Enquanto `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` ou `STRIPE_START_2027_PRICE_ID` estiverem ausentes ou com valores placeholder (`price_...`, `pk_test_...`, `sk_test_...`), a rota `/start-2027` preserva o estado transparente de **inscrição em preparação com CTA para WhatsApp** sem exibir valores fictícios.
 

@@ -229,9 +229,9 @@ export const startFaqContent = {
     },
     {
       id: "pagamento-stripe",
-      question: "Como funciona o pagamento e o parcelamento?",
+      question: "Como funciona o pagamento? Posso parcelar?",
       answer:
-        "Quando as inscrições estiverem ativas, você clica em \"Garantir minha vaga agora\" e conclui o pagamento diretamente nesta página no formulário seguro da Stripe, onde todas as opções disponíveis e eventuais encargos são exibidos antes da confirmação final.",
+        "O pagamento é único e à vista no valor integral — não há opção de parcelamento. Ao clicar em \"Garantir minha vaga agora\", você conclui a inscrição diretamente nesta página no formulário seguro da Stripe, visualizando os meios de pagamento disponíveis antes da confirmação final.",
     },
     {
       id: "duvida-antes",

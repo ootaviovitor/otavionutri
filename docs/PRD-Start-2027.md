@@ -82,10 +82,10 @@ Para garantir total honestidade comercial e ética profissional:
 - **Não inclui** elaboração de plano alimentar clínico individualizado 1:1 nem check-ins individuais privados (esse escopo pertence exclusivamente ao **Acompanhamento Individual de 90 Dias** apresentado na página inicial `/`).
 - **Não promete** atendimento instantâneo em tempo real 24/7 no grupo de WhatsApp: os participantes enviam dúvidas no grupo e as respostas do nutricionista acontecem conforme disponibilidade profissional em janelas definidas.
 
-### 4.3. Investimento, Parcelamento e Checkout
-- **Exibição pública:** O valor do investimento e as condições de parcelamento serão exibidos **abertamente na página** junto à data de início (`04/01/2027`) e à regra de vagas limitadas.
-- **Configurabilidade estrita (Zero valores inventados):** O preço à vista, o texto de parcelamento, eventuais observações de encargos e os identificadores da Stripe (`STRIPE_START_2027_PRICE_ID`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` e `STRIPE_WEBHOOK_SECRET`) ficarão centralizados em configuração tipada (`lib/config/start2027.ts` e `lib/stripe/server.ts`). Enquanto não preenchidos pelo responsável (ou enquanto estiverem em placeholders), a interface **não exibirá valores fictícios** — exibirá estado explícito de inscrição em preparação com direcionamento para dúvidas via WhatsApp.
-- **Fluxo de pagamento na página:** Ao clicar no CTA *"Garantir minha vaga agora"* na seção `#inscricao`, o card expande o **formulário seguro embutido da Stripe** (`ui_mode: "form"`, carregado diretamente de `https://js.stripe.com/dahlia/stripe.js` em iframe PCI). A sessão é criada server-side (`POST /api/create-checkout-session`), e após a confirmação o usuário é direcionado para `/start-2027/obrigado?session_id={CHECKOUT_SESSION_ID}`. A confirmação definitiva e a persistência dos inscritos pagos no **Supabase** (`public.start2027_enrollments`) são processadas pelo webhook assinado da Stripe (`POST /api/webhooks/stripe`). Eventuais custos adicionais de parcelamento (quando aplicáveis na conta Stripe) devem ser informados com transparência antes da confirmação.
+### 4.3. Investimento e Checkout (Pagamento Único à Vista)
+- **Exibição pública:** O valor do investimento à vista será exibido **abertamente na página** junto à data de início (`04/01/2027`) e à regra de vagas limitadas, deixando explícito que **não há parcelamento**.
+- **Configurabilidade estrita (Zero valores inventados):** O preço à vista, a observação de pagamento único à vista e os identificadores da Stripe (`STRIPE_START_2027_PRICE_ID`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` e `STRIPE_WEBHOOK_SECRET`) ficarão centralizados em configuração tipada (`lib/config/start2027.ts` e `lib/stripe/server.ts`). Enquanto não preenchidos pelo responsável (ou enquanto estiverem em placeholders), a interface **não exibirá valores fictícios** — exibirá estado explícito de inscrição em preparação com direcionamento para dúvidas via WhatsApp.
+- **Fluxo de pagamento na página:** Ao clicar no CTA *"Garantir minha vaga agora"* na seção `#inscricao`, o card expande o **formulário seguro embutido da Stripe** (`ui_mode: "form"`, carregado diretamente de `https://js.stripe.com/dahlia/stripe.js` em iframe PCI). A sessão é criada server-side (`POST /api/create-checkout-session`), e após a confirmação o usuário é direcionado para `/start-2027/obrigado?session_id={CHECKOUT_SESSION_ID}`. A confirmação definitiva e a persistência dos inscritos pagos no **Supabase** (`public.start2027_enrollments`) são processadas pelo webhook assinado da Stripe (`POST /api/webhooks/stripe`).
 
 ---
 
@@ -117,7 +117,7 @@ Para garantir total honestidade comercial e ética profissional:
 | `START-07` | Cronograma em 3 fases | Detalhar os 45 dias divididos em 3 fases de 15 dias (04/01–18/01, 19/01–02/02, 03/02–17/02/2027) |
 | `START-08` | Metodologia dos 4 pilares | Reaproveitar/adaptar diagrama e explicação de Sono, Hidratação, Atividade Física e Alimentação para o tema claro |
 | `START-09` | Orientação Zero | Apresentar o conceito de pequenos passos e consistência como ponto de partida dos 45 dias |
-| `START-10` | Investimento aberto e configurável | Exibir preço e parcelamento abertamente via config/env sem exibir números fictícios quando pendente |
+| `START-10` | Investimento aberto e configurável | Exibir preço à vista abertamente via config/env (deixando claro que não há parcelamento) sem exibir números fictícios quando pendente |
 | `START-11` | Checkout embutido Stripe | CTA *"Garantir minha vaga agora"* expandindo o formulário Stripe (`ui_mode: "form"`) direto em `#inscricao`, com rota `/api/create-checkout-session`, retorno em `/start-2027/obrigado` e webhook gravando inscritos pagos no Supabase |
 | `START-12` | CTA secundário WhatsApp | Botão discreto para tirar dúvidas antes da entrada com mensagem pré-preenchida do Projeto Start 2027 |
 | `START-13` | Sobre o profissional | Apresentar Otávio Costa Garcia (`CRN-11 5161`), 12 anos de formação, 8 anos de consultório e especializações (sinalizando autismo como em andamento) |
@@ -137,7 +137,7 @@ Para garantir total honestidade comercial e ética profissional:
    - Nenhuma promessa numérica ou garantida de perda de peso ou ganho muscular em 45 dias.
    - Nenhuma foto de paciente, "antes e depois" ou depoimento publicitário.
    - Especialização para atendimento de pessoas no espectro autista obrigatoriamente sinalizada como **em andamento**.
-   - Transparência total sobre valor, parcelamento e o fato de o serviço ser em grupo.
+   - Transparência total sobre valor à vista (sem parcelamento) e o fato de o serviço ser em grupo.
 2. **LGPD e Pagamento:**
    - Nenhum dado de cartão é coletado ou armazenado no servidor da aplicação; os campos sensíveis de pagamento são processados exclusivamente no iframe PCI oficial da Stripe (`https://js.stripe.com/dahlia/stripe.js`).
    - Os dados mínimos de confirmação de inscrição paga (nome, e-mail, IDs da sessão/cliente/pagamento Stripe, valor e status de pagamento) são persistidos via webhook no Supabase (`public.start2027_enrollments`) com Row Level Security (RLS) bloqueando leitura pública.
@@ -161,7 +161,7 @@ Para garantir total honestidade comercial e ética profissional:
 2. Tema claro (`#FAF7F2`) aplicado exclusivamente a `/start-2027`, mantendo `/` inalterada em dark mode.
 3. Todas as informações corretas de calendário e formato visíveis com clareza: **Projeto Start 2027**, **45 dias**, **04/01/2027 a 17/02/2027**, inscrições até **03/01/2027** com **vagas limitadas**.
 4. Duas trilhas (**Emagrecimento** e **Ganho de Massa Magra**), **Portal Digital** por fase e **Grupo exclusivo no WhatsApp** claramente descritos, sem prometer consulta individual 1:1.
-5. Preço, parcelamento e checkout embutido da Stripe controlados por variáveis de ambiente e configuração centralizada (`lib/config/start2027.ts` e `lib/stripe/server.ts`), sem exibição de números fictícios caso ainda não configurados.
+5. Preço à vista (sem parcelamento) e checkout embutido da Stripe controlados por variáveis de ambiente e configuração centralizada (`lib/config/start2027.ts` e `lib/stripe/server.ts`), sem exibição de números fictícios caso ainda não configurados.
 6. Fluxo completo de checkout embutido (`POST /api/create-checkout-session`, montagem do formulário Stripe na página após clique, retorno em `/start-2027/obrigado` e persistência idempotente de inscritos pagos via `POST /api/webhooks/stripe` na tabela `start2027_enrollments` com RLS).
 7. CTA secundário do WhatsApp abrindo `wa.me/5599984392185` com mensagem contextual do Start 2027.
 8. Newsletter, FAQ, Sobre Otávio, Política de Privacidade (`/privacidade`), Descadastro (`/descadastro`), Cookie Banner e Analytics funcionando corretamente.
