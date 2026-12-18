@@ -1,0 +1,46 @@
+import { aboutContent } from "@/lib/content/landing";
+import { Section } from "@/components/ui/Section";
+import { BrandSymbol } from "@/components/visual/BrandSymbol";
+
+export function AboutSection() {
+  return (
+    <Section id="sobre" surface ariaLabelledBy="about-heading">
+      <div className="about-grid">
+        <div className="media-slot media-slot--portrait">
+          <BrandSymbol
+            className="media-slot__mark"
+            label="Identidade visual de Otávio Costa Garcia"
+          />
+          <div className="media-slot__caption">
+            <span className="media-slot__title">{aboutContent.heading}</span>
+            <span className="media-slot__note">
+              {aboutContent.portraitSlotLabel}
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="about-heading" className="section-title">
+            {aboutContent.heading}
+          </h2>
+          <p className="about-subtitle">{aboutContent.subtitle}</p>
+
+          <div className="about-bio">
+            {aboutContent.bioParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          <dl className="credentials-list">
+            {aboutContent.credentials.map((item) => (
+              <div key={item.label} className="credential-row">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </Section>
+  );
+}

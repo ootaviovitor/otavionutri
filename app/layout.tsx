@@ -1,48 +1,81 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
-import { themeBootstrap } from "@/lib/theme";
+import { Inter, Sora } from "next/font/google";
+import { siteConfig } from "@/lib/config/site";
+import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 import "./globals.css";
 
-const sans = DM_Sans({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["600", "700", "800"],
+  variable: "--font-sora",
   display: "swap",
 });
 
-const siteUrl = "https://www.otavionutri.com.br";
-const title = "Otávio Costa Garcia · Nutricionista Esportivo";
-const description =
-  "O site está em manutenção. Enquanto isso, fale sobre seus objetivos com o nutricionista Otávio Costa Garcia e faça sua pré-consulta gratuita.";
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const pageTitle =
+  "Otávio Costa Garcia · Nutricionista Esportivo | Acompanhamento de 90 Dias";
+const pageDescription =
+  "Acompanhamento nutricional individualizado de 90 dias para hipertrofia, redução de gordura e recomposição corporal. Consulta online, planejamento em até 24h, portal do paciente e check-ins quinzenais. CRN-11 5161.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
+  metadataBase: new URL(siteConfig.brand.domain),
+  title: {
+    default: pageTitle,
+    template: "%s · Otávio Costa Garcia | Nutricionista",
+  },
+  description: pageDescription,
+  keywords: [
+    "nutricionista",
+    "nutrição esportiva",
+    "acompanhamento nutricional",
+    "hipertrofia",
+    "redução de gordura",
+    "recomposição corporal",
+    "nutricionista online",
+    "Otávio Costa Garcia",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: siteUrl,
-    siteName: "Otávio Costa Garcia",
-    title,
-    description,
+    url: siteConfig.brand.domain,
+    siteName: `${siteConfig.brand.name} · ${siteConfig.brand.role}`,
+    title: pageTitle,
+    description: pageDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark",
+  themeColor: "#0E0E11",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={sans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-      </head>
-      <body>{children}</body>
+    <html
+      lang="pt-BR"
+      className={`${sora.variable} ${inter.variable}`}
+    >
+      <body>
+        {children}
+        <AnalyticsScripts />
+        <CookieConsentBanner />
+      </body>
     </html>
   );
 }

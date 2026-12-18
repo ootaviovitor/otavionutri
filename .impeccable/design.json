@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T13:58:00-03:00",
+  "title": "Design System: Otávio Costa Garcia · Nutricionista",
+  "extensions": {
+    "colorMeta": {
+      "base-black": {
+        "role": "neutral",
+        "displayName": "Preto Base",
+        "canonical": "#0e0e11",
+        "tonalRamp": ["#0e0e11", "#121216", "#16161b", "#1e1e24"]
+      },
+      "ivory-canvas": {
+        "role": "neutral",
+        "displayName": "Fundo Claro Editorial",
+        "canonical": "#faf7f2",
+        "tonalRamp": ["#ffffff", "#faf7f2", "#f2ece1", "#e8dfcf"]
+      },
+      "brand-bronze": {
+        "role": "primary",
+        "displayName": "Bronze Otávio",
+        "canonical": "#cc8f46",
+        "tonalRamp": ["#e8c48f", "#cc8f46", "#9a6a2f", "#7d511d", "#633f14"]
+      },
+      "campaign-ink": {
+        "role": "neutral",
+        "displayName": "Preto Editorial",
+        "canonical": "#111114",
+        "tonalRamp": ["#111114", "#46423b", "#625c53"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Sora Display",
+        "purpose": "Hero headlines (800 weight, balanced wrapping)."
+      },
+      "headline": {
+        "displayName": "Sora Headline",
+        "purpose": "Section titles (700 weight)."
+      },
+      "body": {
+        "displayName": "Inter Body",
+        "purpose": "Editorial prose and descriptions (62ch-68ch)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "dur-fast",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button, border, and focus hover transitions."
+      },
+      {
+        "name": "dur-base",
+        "value": "280ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Optional progressive reveal transitions on main landing page."
+      }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "48rem" },
+      { "name": "nav", "value": "56rem" },
+      { "name": "desktop-split", "value": "60rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Dark Incumbent)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion action on dark `/` surface.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Quero conhecer o acompanhamento</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 46px; padding: 0.78rem 1.45rem; border-radius: 10px; border: 1px solid #cc8f46; background: #cc8f46; color: #0e0e11; font-weight: 600; text-decoration: none; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #e8c48f; border-color: #e8c48f; }"
+    },
+    {
+      "name": "Primary Button (Campaign Light)",
+      "kind": "button",
+      "refersTo": "campaign-button-primary",
+      "description": "Primary conversion action on `/start-2027` ivory surface.",
+      "html": "<a href=\"#inscricao\" class=\"ds-campaign-btn-primary\">Quero garantir minha vaga</a>",
+      "css": ".ds-campaign-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 46px; padding: 0.78rem 1.45rem; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #faf7f2; font-weight: 600; text-decoration: none; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-campaign-btn-primary:hover { background: #7d511d; border-color: #7d511d; color: #ffffff; }"
+    },
+    {
+      "name": "Campaign Dossier Card",
+      "kind": "card",
+      "refersTo": "campaign-card-surface",
+      "description": "Structured tabular cohort card used in Hero and Offer sections.",
+      "html": "<div class=\"ds-dossier\"><strong>Ficha técnica da turma</strong></div>",
+      "css": ".ds-dossier { padding: 1.75rem; border-radius: 16px; border: 1px solid rgba(17, 17, 20, 0.24); background: #ffffff; color: #111114; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Consultation Room",
+    "overview": "Clinical nutrition authority expressed through calm typography, alternating tonal surfaces, and flat hairline-bordered panels. Dark charcoal anchors the individual 90-day program on `/`, while warm ivory `#FAF7F2` distinguishes the 45-day Start 2027 cohort on `/start-2027`.",
+    "keyCharacteristics": [
+      "Scoped CSS variables with zero framework dependencies",
+      "Flat tonal layering with 1px hairline borders",
+      "WCAG AA+ contrast across both dark and light surfaces",
+      "CFN-compliant clinical restraint without sensationalist devices"
+    ],
+    "rules": [
+      {
+        "name": "The Accessible Bronze Rule",
+        "body": "Use #CC8F46 on dark backgrounds and step down to #7D511D or #633F14 for text and non-text strokes over #FAF7F2 and #FFFFFF.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do isolate route theme overrides under `.start-2027-theme`.",
+      "Do keep structured dates, phases, and credentials in `tabular-nums`.",
+      "Do maintain `vector-effect: non-scaling-stroke` on vector diagrams."
+    ],
+    "donts": [
+      "Don't add eyebrows or kickers above headings on new surfaces.",
+      "Don't combine 1px borders with drop shadows.",
+      "Don't hardcode unverified commercial prices or transformation claims."
+    ]
+  }
+}

@@ -1,43 +1,52 @@
 :root {
-  color-scheme: light dark;
-
-  --stage-paper: light-dark(#eae8e4, #181612);
-  --stage-ink: light-dark(#14100b, #f8efe1);
-  --stage-ink-soft: light-dark(#514b42, #cabead);
-  --stage-rule: light-dark(#c9c1b6, #42382d);
-  --stage-selection: light-dark(#f2c67f, #ffcf5c);
-  --stage-selection-ink: #201407;
-  --theme-control-surface: light-dark(#e2ddd5, #221f1a);
-  --theme-control-ink: light-dark(#6f6458, #a89d8d);
-  --theme-control-active: light-dark(#f5f1eb, #353027);
-
-  --cta-ink: light-dark(#fff6e9, #231605);
-  --cta-start: light-dark(#24221f, #ffe57d);
-  --cta-end: light-dark(#0d0c0b, #ffb62f);
-  --cta-edge-light: light-dark(#323232, #fff0a2);
-  --cta-edge-dark: light-dark(#0d0c0b, #b97516);
-  --cta-reflection: rgb(255 255 234 / 0.88);
-  --cta-edge-reflection: #fffcec;
-  --cta-shadow: light-dark(rgb(27 19 10 / 0.3), rgb(227 132 13 / 0.34));
-  --cta-icon-fill: light-dark(rgb(255 242 221 / 0.09), rgb(119 66 8 / 0.16));
-
-  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --text-xs: 0.8125rem;
-  --dur-short: 220ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --cta-reflection-content: "";
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --cta-reflection-content: "";
-  }
+  /* Paleta oficial — Manual de Marca v1.0 (Dez/2026) */
+  --bg-canvas: #0e0e11;      /* Preto Base */
+  --bg-charcoal: #121216;    /* Superfície alternada entre Preto Base e Grafite */
+  --bg-surface: #16161b;     /* Grafite — cards e superfícies */
+  --bg-elevated: #1e1e24;    /* Carvão — superfícies elevadas, campos, chips */
+  --surface-light: #faf7f2;  /* Fundo Claro — documentos e uso pontual fora da LP */
+
+  --border-subtle: #2e2e38;  /* Borda — divisores e contornos de cards */
+  --border-strong: #3e3e4b;  /* Borda para contraste em inputs e hover */
+  --border-accent: rgba(204, 143, 70, 0.38);
+
+  /* Tipografia & Contraste WCAG AA+ */
+  --text-primary: #f2ede6;   /* Off-white Quente (16,6:1 sobre #0E0E11) */
+  --text-secondary: #b8b2a7; /* Areia (8,6:1 sobre #16161B) */
+  --text-muted: #9b9488;     /* Apoio neutro quente (6,0:1 sobre #16161B) */
+
+  /* Acentos Bronze & Champagne */
+  --accent-bronze: #cc8f46;       /* Bronze Otávio — marca, destaques, CTA */
+  --accent-champagne: #e8c48f;    /* Champagne — destaque suave, hover AA+ */
+  --accent-bronze-hover: #e8c48f; /* Champagne no hover do CTA primário (11,7:1) */
+  --accent-bronze-deep: #9a6a2f;  /* Bronze Profundo — pressed / detalhes sobre claro */
+  --accent-bronze-tint: rgba(204, 143, 70, 0.11);
+  --accent-ink: #0e0e11;          /* Preto Base sobre Bronze */
+
+  /* Estados */
+  --status-success: #7eb896;
+  --status-success-bg: rgba(126, 184, 150, 0.12);
+  --status-error: #e38c80;
+  --status-error-bg: rgba(227, 140, 128, 0.12);
+
+  /* Tipografia oficial */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Escala e ritmo */
+  --container-max: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 8.5vw, 7.5rem);
+  --radius-sm: 8px;
+  --radius-btn: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Movimento */
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
