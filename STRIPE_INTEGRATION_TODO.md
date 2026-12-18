@@ -76,6 +76,9 @@ Isso cria as tabelas `public.start2027_enrollments` e `public.start2027_webhook_
    - `NEXT_PUBLIC_SITE_URL`
    - `NEXT_PUBLIC_START_2027_PRICE_DISPLAY` e `NEXT_PUBLIC_START_2027_INSTALLMENTS_DISPLAY`
 4. Na **Vercel**, cadastre `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET` como **Sensitive Environment Variables** separadamente para Preview (sandbox) e Production (live).
+   - **Estado atual (18/12/2026):** Production está com as 14 variáveis completas (`NEXT_PUBLIC_SITE_URL=https://www.otavionutri.com.br`).
+   - Preview recebeu as 5 variáveis do checkout (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_START_2027_PRICE_ID`, `NEXT_PUBLIC_START_2027_PRICE_DISPLAY`) — `NEXT_PUBLIC_SITE_URL` foi omitida de propósito para o `return_url` usar a origem dinâmica do deployment.
+   - Como ainda não há chaves de sandbox disponíveis, o Preview está usando as **chaves live** e permanece protegido por Deployment Protection da Vercel (não concluir pagamento no Preview). Recomenda-se migrar o Preview para um Stripe Sandbox quando disponível.
 
 ### 3. Configurar o Webhook da Stripe
 - **Em produção (Stripe Dashboard -> Workbench -> Webhooks):**
@@ -125,9 +128,10 @@ Use apenas em ambiente de teste/sandbox (`pk_test_...` / `sk_test_...` / `rk_tes
 - [x] Habilitar os métodos de pagamento desejados no Stripe Dashboard.
 - [x] Gerar a chave da API e configurar o endpoint de webhook no Dashboard (Signing secret copiado).
 - [x] Preencher `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_START_2027_PRICE_ID`, `NEXT_PUBLIC_SITE_URL` (`https://www.otavionutri.com.br`) e `NEXT_PUBLIC_START_2027_PRICE_DISPLAY` (`R$ 97,00`) no `.env.local` e em **Production** na Vercel (`otavionutri`, com segredos salvos como `Secret`). *(`NEXT_PUBLIC_START_2027_INSTALLMENTS_DISPLAY` foi omitida em Production por estar igual ao preço à vista.)*
-- [ ] Fazer commit/push das alterações locais, merge para `main` e confirmar o novo build/deploy de **Production** na Vercel.
-- [ ] Validar em produção (`https://www.otavionutri.com.br/start-2027`) a abertura do formulário embutido e, se desejar, realizar 1 pagamento de validação ponta a ponta (verificando `/start-2027/obrigado` e a gravação em `public.start2027_enrollments`, com estorno posterior no Dashboard).
+- [x] Fazer commit/push das alterações locais, merge para `main` e confirmar o novo build/deploy de **Production** na Vercel. *(Concluído em 17/12/2026: PR #1 mergeado em `main` no commit `b870b8f`; deploy Production `otavionutri-kg52fvdug-otaviocostand-6787.vercel.app` concluído e domínio oficial atualizado.)*
+- [x] Validar em produção (`https://www.otavionutri.com.br/start-2027`) a abertura do formulário embutido e, se desejar, realizar 1 pagamento de validação ponta a ponta (verificando `/start-2027/obrigado` e a gravação em `public.start2027_enrollments`, com estorno posterior no Dashboard). *(Concluído em 18/12/2026: sessão `cs_live_a0lyoKGFvMdbj18eJLPQJr7Q8AEBdACGJAoJPorkYMOUozHkywoNq2JdvY` paga em R$ 97,00; evento `checkout.session.completed` persistido em `start2027_enrollments`/`start2027_webhook_events`; estorno total `pyr_1UnrB2FNIVrDLIm49y4NWz3Z` com status `succeeded` e evento `charge.refunded` refletido como `payment_status = "refunded"`.)*
 - [ ] *(Recomendado pós-lançamento)* Substituir a chave `sk_live_...` por uma chave restrita `rk_live_...` com permissões mínimas para Checkout Sessions.
+- [ ] *(Recomendado pós-lançamento)* Remover as chaves live do `.env.local` local (usar apenas sandbox/teste em desenvolvimento).
 - [ ] Configurar automação operacional pós-venda (ex.: consulta no Supabase `where payment_status = 'paid'` ou disparo futuro via AWS SES).
 
 ### 8. Recursos oficiais

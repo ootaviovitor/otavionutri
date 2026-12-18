@@ -9,7 +9,7 @@
 **Newsletter configurada:** `Padrão Fitness Newsletter` *(captação LGPD ativa no Supabase; envio futuro planejado via **AWS SES** com identidade dedicada para `otavionutri.com.br`)*  
 **GA4 configurado:** `G-S42ZDPR4QT` (com consentimento LGPD)  
 **Vercel configurada:** Projeto `otavionutri` (`otaviocostand-6787`) com variáveis de ambiente em **Preview** e **Production**, e domínios `www.otavionutri.com.br` + `otavionutri.com.br` (redirect 308) vinculados  
-**Pendências registradas:** Fotografias profissionais do Otávio e capturas anonimizadas do portal *(Manual de Marca v1.0 — cores, `Sora`/`Inter` e símbolo oficial em `.svg` aplicados em `13/12/2026`)*.
+**Pendências registradas:** Fotografias profissionais do Otávio e capturas anonimizadas do portal *(Manual de Marca v1.0 — cores, `Sora`/`Inter` e símbolo oficial em `.svg` aplicados em `13/12/2026`)*. Site publicado em produção em `17/12/2026` (merge `b870b8f`), com smoke tests e pagamento de validação estornado em `18/12/2026`.
 
 ---
 
@@ -97,7 +97,7 @@ Executar no Supabase SQL Editor **nesta ordem exata**:
 - [x] **FASE 1 — Fundação** ([spec](./specs/fase-1-fundacao.md)) — *Concluída em: 12/12/2026*
 - [x] **FASE 2 — Construção Visual** ([spec](./specs/fase-2-construcao-visual.md)) — *Concluída em: 12/12/2026 (slots preparados para mídia da Fase 4)*
 - [x] **FASE 3 — Conversão, Typebot e Newsletter/LGPD** ([spec](./specs/fase-3-conversao.md)) — *Concluída em: 12/12/2026 (Supabase e fluxo completo do Typebot validados)*
-- [ ] **FASE 4 — Refinamento, Marca Oficial e Analytics** ([spec](./specs/fase-4-refinamento.md)) — *Concluída em: ____/____/______*
-- [ ] **FASE 5 — Validação, Compliance e Publicação** ([spec](./specs/fase-5-validacao.md)) — *Concluída em: ____/____/______*
+- [ ] **FASE 4 — Refinamento, Marca Oficial e Analytics** ([spec](./specs/fase-4-refinamento.md)) — *Concluída em: ____/____/______ (pendentes apenas fotografias profissionais e capturas anonimizadas do portal)*
+- [ ] **FASE 5 — Validação, Compliance e Publicação** ([spec](./specs/fase-5-validacao.md)) — *Concluída em: ____/____/______ (publicação em produção e smoke tests em 17–18/12/2026; revalidar Core Web Vitals/acessibilidade após as mídias da Fase 4)*
 
-**Status geral do projeto:** `[x] Em planejamento` → `[x] Em implementação` → `[ ] Pronto para publicação`
+**Status geral do projeto:** `[x] Em planejamento` → `[x] Em implementação` → `[ ] Pronto para publicação` — **em produção em `www.otavionutri.com.br` desde 17/12/2026**, com pendências de mídia da Fase 4 e itens pós-lançamento (chave restrita Stripe, sandbox no Preview/desenvolvimento e automação pós-venda).

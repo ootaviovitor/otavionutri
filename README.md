@@ -106,6 +106,6 @@ O fluxo no Typebot possui script no bloco final emitindo `window.parent.postMess
 
 ## Publicação na Vercel e domínio oficial
 
-1. **Preview:** pushes na branch `feat/landing-page-preview` geram deploys automáticos de preview no projeto `otavionutri`. As 8 variáveis de ambiente já estão cadastradas em **Preview** e **Production**.
-2. **Produção:** após concluir a Fase 4, realizar merge para `main`.
-3. **Domínio `www.otavionutri.com.br`:** já vinculado ao projeto `otavionutri` (`otavionutri.com.br` com redirect 308 para `www.otavionutri.com.br`). Após o merge para `main`, realizar o smoke test final em produção.
+1. **Preview:** pushes na branch `feat/landing-page-preview` geram deploys automáticos de preview no projeto `otavionutri`. As 8 variáveis base estão cadastradas em **Preview** e **Production**; o **Production** tem as 14 variáveis completas (incluindo `NEXT_PUBLIC_SITE_URL` e as chaves Stripe) e o **Preview** tem também as 5 variáveis do checkout (sem `NEXT_PUBLIC_SITE_URL`, para usar a origem dinâmica do deployment; atualmente com chaves live protegidas por Deployment Protection — migrar para sandbox quando disponível).
+2. **Produção:** merge para `main` concluído em 17/12/2026 (commit `b870b8f`) e deploy de **Production** concluído e validado no domínio oficial.
+3. **Domínio `www.otavionutri.com.br`:** vinculado ao projeto `otavionutri` (`otavionutri.com.br` com redirect 308 para `www.otavionutri.com.br`). Smoke tests de páginas, headers, sitemap/robots, checkout, webhook Stripe e newsletter executados em produção em 17–18/12/2026; pagamento live de validação (R$ 97,00) foi gravado em `start2027_enrollments` e estornado com `charge.refunded` refletido no banco.

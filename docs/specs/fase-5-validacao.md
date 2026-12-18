@@ -48,7 +48,7 @@ Executar validação técnica, normativa (ética profissional + LGPD) e funciona
 
 ## 3. Critérios de Aceite da Fase 5 (Checklist da Seção 13 da PRD)
 
-> **Status parcial (pós-Manual de Marca v1.0 + símbolo `.svg` / pré-fotos e prints):** Itens funcionais, SEO, LGPD/RLS, ética CFN, cabeçalhos HTTP de segurança, contraste WCAG pós-marca (`Sora`/`Inter` + paleta oficial `#CC8F46`/`#0E0E11` + `BrandSymbol` SVG), Lighthouse (Desktop `100/100/100/100` `LCP 0.2s`; Mobile `97/100/100/100` `LCP 0.8s`, `CLS 0`) e responsividade (`375×812`, `768×1024`, `1024×768`, `1280×800`, `1440×900`) validados em `13/12/2026`. Permanecem abertos apenas os itens dependentes das fotos/prints da Fase 4 e o go-live em produção (`www.otavionutri.com.br`).
+> **Status parcial (pós-Manual de Marca v1.0 + símbolo `.svg` / pré-fotos e prints):** Itens funcionais, SEO, LGPD/RLS, ética CFN, cabeçalhos HTTP de segurança, contraste WCAG pós-marca (`Sora`/`Inter` + paleta oficial `#CC8F46`/`#0E0E11` + `BrandSymbol` SVG), Lighthouse (Desktop `100/100/100/100` `LCP 0.2s`; Mobile `97/100/100/100` `LCP 0.8s`, `CLS 0`) e responsividade (`375×812`, `768×1024`, `1024×768`, `1280×800`, `1440×900`) validados em `13/12/2026`; deploy em produção (`www.otavionutri.com.br`) concluído em `17/12/2026` (merge `b870b8f`) com smoke tests de páginas, headers, checkout, webhook Stripe, newsletter e pagamento live de validação estornado em `18/12/2026`. Permanecem abertos apenas os itens dependentes das fotos/prints da Fase 4 e a revalidação de Core Web Vitals/acessibilidade após essas mídias.
 
 - [x] 1. Todas as 12 seções + rodapé implementados.
 - [x] 2. Experiência consistente e sem quebras em desktop e mobile *(validado em `375×812`, `768×1024`, `1024×768`, `1280×800` e `1440×900`; revalidar após troca das mídias da Fase 4)*.
@@ -61,8 +61,8 @@ Executar validação técnica, normativa (ética profissional + LGPD) e funciona
 - [x] 9. Consentimentos granulares (e-mail e WhatsApp separados) implementados.
 - [x] 10. Links de Política de Privacidade (`/privacidade`) e descadastro (`/descadastro`) disponíveis.
 - [x] 11. Credenciais profissionais (Otávio Costa Garcia, CRN-11 5161, especializações) corretas.
-- [ ] 12. Site otimizado para carregamento (Core Web Vitals) — *Lighthouse pós-SVG validado (Desktop `100/100/100/100` `LCP 0.2s`; Mobile `97/100/100/100` `LCP 0.8s`, `CLS 0`); revalidar após inclusão das fotos e capturas da Fase 4*.
+- [ ] 12. Site otimizado para carregamento (Core Web Vitals) — *Lighthouse pós-SVG validado (Desktop `100/100/100/100` `LCP 0.2s`; Mobile `97/100/100/100` `LCP 0.8s`, `CLS 0`); go-live concluído em `17/12/2026`; revalidar após inclusão das fotos e capturas da Fase 4*.
 - [x] 13. SEO técnico (`metadata`, Open Graph com `opengraph-image`, `sitemap.xml`, `robots.txt`, JSON-LD `Person` + `ProfessionalService`) implementado.
 - [x] 14. Acessibilidade validada pós-Manual de Marca v1.0 (teclado, foco bronze, contraste `100/100`, `alt`, labels, `Escape`, `label-content-name-mismatch` zerado) — *revalidar `alt` e contraste sobre fotos após entrada das mídias da Fase 4*.
 - [x] 15. Zero informações fictícias de pacientes, fotos proibidas ou promessas indevidas.
-- [ ] 16. Pendências de materiais resolvidas ou substituídas por componentes preparados — *Manual de Marca v1.0 e símbolo `.svg` aplicados e textos provisórios removidos; aguardando apenas fotografias profissionais, prints anonimizados do portal (Fase 4) e deploy em produção (`www.otavionutri.com.br`)*.
+- [ ] 16. Pendências de materiais resolvidas ou substituídas por componentes preparados — *Manual de Marca v1.0 e símbolo `.svg` aplicados e textos provisórios removidos; deploy em produção concluído em `17/12/2026`; aguardando apenas fotografias profissionais e prints anonimizados do portal (Fase 4)*.
