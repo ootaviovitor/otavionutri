@@ -64,6 +64,7 @@ supabase/
 docs/
   PRD-LP-Otavio.md                ← documento normativo da LP principal (/)
   PRD-Start-2027.md               ← documento normativo da campanha /start-2027
+  ONBOARDING-START-2027.md        ← definição do onboarding automático pós-venda (implementação pendente)
   PLAN-Implementacao.md           ← plano mestre e controle de fases
   specs/                          ← especificações das Fases 1 a 5 e start-2027-specs.md
 STRIPE_INTEGRATION_TODO.md        ← guia único das pendências e setup do checkout Stripe
