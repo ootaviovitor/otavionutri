@@ -11,7 +11,7 @@ export function PreConsultationSection({
 }: PreConsultationSectionProps) {
   return (
     <Section id="pre-consulta" ariaLabelledBy="preconsult-heading">
-      <div className="preconsult-box">
+      <div className="preconsult-box" data-reveal-item>
         <div>
           <h2 id="preconsult-heading" className="section-title">
             {preConsultationContent.heading}

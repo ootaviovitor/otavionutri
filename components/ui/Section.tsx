@@ -45,7 +45,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ id, title, lead }: SectionHeaderProps) {
   return (
-    <header className="section-header">
+    <header className="section-header" data-reveal-item>
       <h2 id={id} className="section-title">
         {title}
       </h2>

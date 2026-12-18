@@ -9,13 +9,19 @@ export function ZeroOrientationSection() {
       <div className="zero-grid">
         <div className="zero-copy">
           {zeroOrientationContent.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} data-reveal-item>
+              {paragraph}
+            </p>
           ))}
         </div>
 
         <div className="zero-principles">
           {zeroOrientationContent.principles.map((item) => (
-            <article key={item.label} className="zero-principle">
+            <article
+              key={item.label}
+              className="zero-principle"
+              data-reveal-item
+            >
               <h3 className="zero-principle__title">{item.label}</h3>
               <p className="zero-principle__detail">{item.detail}</p>
             </article>

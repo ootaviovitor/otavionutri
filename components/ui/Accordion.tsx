@@ -11,9 +11,11 @@ export interface AccordionEntry {
 
 interface AccordionProps {
   items: readonly AccordionEntry[];
+  /** Landing-only animated panel (keeps the original /start-2027 markup intact). */
+  animated?: boolean;
 }
 
-export function Accordion({ items }: AccordionProps) {
+export function Accordion({ items, animated = false }: AccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
@@ -38,15 +40,30 @@ export function Accordion({ items }: AccordionProps) {
                 <PlusIcon className="faq-icon" />
               </button>
             </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className="faq-panel"
-            >
-              <p>{item.answer}</p>
-            </div>
+            {animated ? (
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                className="faq-panel faq-panel--animated"
+                data-open={isOpen ? "true" : "false"}
+                inert={!isOpen}
+              >
+                <div className="faq-panel__inner">
+                  <p>{item.answer}</p>
+                </div>
+              </div>
+            ) : (
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                hidden={!isOpen}
+                className="faq-panel"
+              >
+                <p>{item.answer}</p>
+              </div>
+            )}
           </div>
         );
       })}

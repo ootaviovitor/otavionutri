@@ -11,7 +11,9 @@ export function FaqSection() {
         lead={faqContent.lead}
       />
 
-      <Accordion items={faqContent.items} />
+      <div data-reveal-item>
+        <Accordion items={faqContent.items} animated />
+      </div>
     </Section>
   );
 }

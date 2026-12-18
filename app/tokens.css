@@ -48,5 +48,14 @@
   /* Movimento */
   --dur-fast: 180ms;
   --dur-base: 280ms;
+  --dur-reveal: 520ms;
+  --dur-sheet: 680ms;
+  --dur-return: 560ms;
+  --stagger: 50ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Altura do header sticky (4.75rem + borda de 1px) */
+  --site-header-h: calc(4.75rem + 1px);
 }

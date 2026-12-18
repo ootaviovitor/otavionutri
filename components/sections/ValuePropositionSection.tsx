@@ -12,7 +12,7 @@ export function ValuePropositionSection() {
 
       <div className="value-grid">
         {valuePropositionContent.pillars.map((pillar) => (
-          <article key={pillar.title} className="value-card">
+          <article key={pillar.title} className="value-card" data-reveal-item>
             <h3 className="value-card__title">{pillar.title}</h3>
             <p className="value-card__desc">{pillar.description}</p>
           </article>

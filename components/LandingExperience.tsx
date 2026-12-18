@@ -17,6 +17,8 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { PreConsultationModal } from "@/components/modals/PreConsultationModal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { OpeningGate } from "@/components/motion/OpeningGate";
+import { ScrollStoryEffects } from "@/components/motion/ScrollStoryEffects";
 
 export function LandingExperience() {
   const [preConsultOpen, setPreConsultOpen] = useState(false);
@@ -24,30 +26,38 @@ export function LandingExperience() {
   return (
     <>
       <RevealObserver />
-      <a href="#conteudo-principal" className="skip-link">
-        Pular para o conteúdo principal
-      </a>
+      <ScrollStoryEffects />
+      <div data-page="landing">
+        <a href="#conteudo-principal" className="skip-link">
+          Pular para o conteúdo principal
+        </a>
 
-      <SiteHeader />
+        <SiteHeader />
 
-      <main id="conteudo-principal">
-        <HeroSection onOpenPreConsultation={() => setPreConsultOpen(true)} />
-        <ContextSection />
-        <ValuePropositionSection />
-        <MethodologySection />
-        <DigitalExperienceSection />
-        <JourneySection />
-        <ZeroOrientationSection />
-        <AboutSection />
-        <PreConsultationSection
-          onOpenPreConsultation={() => setPreConsultOpen(true)}
-        />
-        <FaqSection />
-        <FinalCtaSection />
-        <NewsletterSection />
-      </main>
+        <main id="conteudo-principal">
+          <OpeningGate />
+          <div className="opening-stage">
+            <HeroSection
+              onOpenPreConsultation={() => setPreConsultOpen(true)}
+            />
+            <ContextSection />
+          </div>
+          <ValuePropositionSection />
+          <MethodologySection />
+          <DigitalExperienceSection />
+          <JourneySection />
+          <ZeroOrientationSection />
+          <AboutSection />
+          <PreConsultationSection
+            onOpenPreConsultation={() => setPreConsultOpen(true)}
+          />
+          <FaqSection />
+          <FinalCtaSection />
+          <NewsletterSection />
+        </main>
 
-      <SiteFooter />
+        <SiteFooter />
+      </div>
 
       <PreConsultationModal
         open={preConsultOpen}

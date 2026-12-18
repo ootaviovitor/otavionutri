@@ -15,7 +15,7 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
     <section className="hero" aria-labelledby="hero-heading">
       <BrandSymbol className="hero__watermark" decorative />
       <div className="container hero__grid">
-        <div>
+        <div className="hero__copy">
           <h1 id="hero-heading" className="hero__title">
             {heroContent.headline}
           </h1>
@@ -73,6 +73,16 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
           </div>
         </div>
       </div>
+
+      <a
+        href="#contexto"
+        className="hero__cue"
+        data-gate-forward
+        aria-label="Descer para o contexto do acompanhamento"
+      >
+        <span className="hero__cue-label">Contexto</span>
+        <span className="hero__cue-line" aria-hidden="true" />
+      </a>
     </section>
   );
 }

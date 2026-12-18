@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
@@ -16,9 +16,15 @@ const navItems = [
   { href: "/#duvidas", label: "Dúvidas" },
 ] as const;
 
+const sectionIds = navItems.map((item) => item.href.split("#")[1]);
+const SCROLL_THRESHOLD = 24;
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const whatsappUrl = buildWhatsAppUrl();
 
   useEffect(() => {
@@ -33,8 +39,57 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > SCROLL_THRESHOLD);
+
+      const root = document.documentElement;
+      const maxScroll = root.scrollHeight - window.innerHeight;
+      const progress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const offset = (header?.offsetHeight ?? 76) + 32;
+      let current: string | null = null;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset && rect.bottom > offset) {
+          current = id;
+          break;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      data-scrolled={scrolled ? "true" : "false"}
+    >
       <div className="container site-header__inner">
         <Link href="/" className="brand-link">
           <BrandSymbol className="brand-link__mark" decorative />
@@ -47,11 +102,20 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Navegação principal">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="site-nav__link">
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const sectionId = item.href.split("#")[1];
+            const active = activeSection === sectionId;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className="site-nav__link"
+                aria-current={active ? "location" : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="site-header__actions">
@@ -82,20 +146,32 @@ export function SiteHeader() {
         </div>
       </div>
 
+      <span className="site-header__progress" aria-hidden="true">
+        <span ref={progressRef} className="site-header__progress-bar" />
+      </span>
+
       {menuOpen ? (
         <div id="mobile-nav-drawer" className="mobile-drawer">
           <div className="container">
             <nav className="mobile-drawer__nav" aria-label="Navegação móvel">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="mobile-drawer__link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item, index) => {
+                const sectionId = item.href.split("#")[1];
+                const active = activeSection === sectionId;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="mobile-drawer__link"
+                    aria-current={active ? "location" : undefined}
+                    style={
+                      { "--drawer-index": index } as CSSProperties
+                    }
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
             <a
               href={whatsappUrl}

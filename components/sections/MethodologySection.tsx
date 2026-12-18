@@ -17,14 +17,19 @@ export function MethodologySection() {
         <div className="methodology-details">
           <div className="pillar-list">
             {methodologyContent.pillars.map((pillar) => (
-              <div key={pillar.id} className="pillar-row">
+              <div
+                key={pillar.id}
+                className="pillar-row"
+                data-pillar={pillar.id}
+                data-reveal-item
+              >
                 <h3 className="pillar-row__title">{pillar.title}</h3>
                 <p className="pillar-row__summary">{pillar.summary}</p>
               </div>
             ))}
           </div>
 
-          <div className="life-context-box">
+          <div className="life-context-box" data-reveal-item>
             <h3 className="life-context-box__title">
               {methodologyContent.lifeContextTitle}
             </h3>
@@ -37,7 +42,9 @@ export function MethodologySection() {
             </div>
           </div>
 
-          <p className="methodology-note">{methodologyContent.scopeNote}</p>
+          <p className="methodology-note" data-reveal-item>
+            {methodologyContent.scopeNote}
+          </p>
         </div>
       </div>
     </Section>

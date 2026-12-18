@@ -43,7 +43,7 @@ export function DigitalExperienceSection() {
         lead={digitalExperienceContent.lead}
       />
 
-      <div className="portal-shell">
+      <div className="portal-shell" data-reveal-item>
         <div
           className="portal-tabs"
           role="tablist"
@@ -74,6 +74,7 @@ export function DigitalExperienceSection() {
         </div>
 
         <div
+          key={activeTab.id}
           id={`portal-panel-${activeTab.id}`}
           role="tabpanel"
           aria-labelledby={`portal-tab-${activeTab.id}`}

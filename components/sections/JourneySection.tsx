@@ -12,7 +12,7 @@ export function JourneySection() {
 
       <ol className="journey-grid">
         {journeyContent.steps.map((item) => (
-          <li key={item.step} className="journey-card">
+          <li key={item.step} className="journey-card" data-reveal-item>
             <div className="journey-card__top">
               <span className="journey-card__num">{item.step}</span>
               <span className="journey-card__phase">{item.phase}</span>
