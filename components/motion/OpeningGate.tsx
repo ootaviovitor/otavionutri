@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics/track";
 
 type GateState = "hero" | "landed" | "settled";
 
@@ -10,8 +11,9 @@ const WHEEL_THRESHOLD = 8;
 const TOUCH_THRESHOLD = 36;
 const WHEEL_RESET_MS = 140;
 const MOMENTUM_QUIET_MS = 180;
-const ENTER_MS = 780;
-const RETURN_MS = 600;
+// Fallbacks > transition real (folha: 70ms de antecipação + 880ms; volta: 560ms)
+const ENTER_FALLBACK_MS = 1020;
+const RETURN_FALLBACK_MS = 640;
 const TOP_THRESHOLD = 4;
 const MIN_AVAILABLE_HEIGHT = 560;
 
@@ -47,6 +49,7 @@ export function OpeningGate() {
     let momentumGuard = false;
     let viewportFrame = 0;
     let scrollFrame = 0;
+    let sheetCleanup: (() => void) | null = null;
     let sawAway = window.scrollY > TOP_THRESHOLD;
     let touchTracking = false;
     let touchStartX = 0;
@@ -73,6 +76,40 @@ export function OpeningGate() {
       motionFrame = 0;
       momentumGuard = false;
       wheelAccum = 0;
+      sheetCleanup?.();
+      sheetCleanup = null;
+    };
+
+    /**
+     * Fecha o estado exatamente quando a folha termina de assentar
+     * (transitionend em transform), com timeout de segurança para ambientes
+     * sem transição computada.
+     */
+    const waitForSheet = (done: () => void, fallbackMs: number) => {
+      sheetCleanup?.();
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(transitionTimer);
+        context.removeEventListener("transitionend", onEnd);
+        sheetCleanup = null;
+        done();
+      };
+      const onEnd = (event: TransitionEvent) => {
+        if (event.target !== context || event.propertyName !== "transform") {
+          return;
+        }
+        finish();
+      };
+      sheetCleanup = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(transitionTimer);
+        context.removeEventListener("transitionend", onEnd);
+      };
+      context.addEventListener("transitionend", onEnd);
+      transitionTimer = window.setTimeout(finish, fallbackMs);
     };
 
     const enableMotionAfterPaint = () => {
@@ -119,33 +156,34 @@ export function OpeningGate() {
       syncMomentumGuard();
       focusContextHeading();
       syncListenerZone();
+      trackEvent({ name: "gate_complete" });
     };
 
-    const finishReturn = (keyboard: boolean) => {
+    const finishReturn = (restoreFocus: boolean) => {
       window.clearTimeout(transitionTimer);
       transitioning = false;
       state = "hero";
       stage.dataset.gate = "hero";
       setHeroInert(false);
       setContextInert(true);
-      const active = document.activeElement as HTMLElement | null;
-      if (keyboard || (active && context.contains(active))) {
+      if (restoreFocus) {
         focusHeroCue();
       }
+      trackEvent({ name: "gate_return" });
     };
 
     const goForward = (keyboard: boolean) => {
       if (!enabled || state !== "hero" || transitioning) return;
       transitioning = true;
       wheelAccum = 0;
+      delete stage.dataset.gateInstant;
       window.clearTimeout(momentumTimer);
       momentumGuard = false;
       setHeroInert(true);
       setContextInert(true);
       state = "landed";
       stage.dataset.gate = "landed";
-      window.clearTimeout(transitionTimer);
-      transitionTimer = window.setTimeout(finishForward, ENTER_MS);
+      waitForSheet(finishForward, ENTER_FALLBACK_MS);
     };
 
     const goBack = (keyboard: boolean) => {
@@ -153,17 +191,18 @@ export function OpeningGate() {
       if (window.scrollY > TOP_THRESHOLD) return;
       transitioning = true;
       wheelAccum = 0;
+      delete stage.dataset.gateInstant;
       window.clearTimeout(momentumTimer);
       momentumGuard = false;
+      // Captura o foco antes do inert: depois dele o activeElement vira body
+      const activeBefore = document.activeElement as HTMLElement | null;
+      const restoreFocus =
+        keyboard || Boolean(activeBefore && context.contains(activeBefore));
       setHeroInert(true);
       setContextInert(true);
       state = "hero";
       stage.dataset.gate = "hero";
-      window.clearTimeout(transitionTimer);
-      transitionTimer = window.setTimeout(
-        () => finishReturn(keyboard),
-        RETURN_MS
-      );
+      waitForSheet(() => finishReturn(restoreFocus), RETURN_FALLBACK_MS);
     };
 
     const finishInstant = () => {
@@ -173,6 +212,7 @@ export function OpeningGate() {
       transitioning = false;
       state = "settled";
       stage.dataset.gateMotion = "false";
+      stage.dataset.gateInstant = "true";
       stage.dataset.gate = "settled";
       setHeroInert(true);
       setContextInert(false);
@@ -380,6 +420,7 @@ export function OpeningGate() {
       if (url.origin !== window.location.origin) return;
       if (url.pathname !== window.location.pathname) return;
       if (!url.hash || url.hash.length <= 1) return;
+      if (state === "settled") return;
       finishInstant();
     };
 
@@ -450,6 +491,7 @@ export function OpeningGate() {
       stage.dataset.gateMotion = "false";
       stage.dataset.gate = "hero";
       delete stage.dataset.gateProbe;
+      delete stage.dataset.gateInstant;
       setContextInert(true);
       setHeroInert(false);
       enableMotionAfterPaint();
@@ -466,6 +508,7 @@ export function OpeningGate() {
       delete stage.dataset.gate;
       delete stage.dataset.gateMotion;
       delete stage.dataset.gateProbe;
+      delete stage.dataset.gateInstant;
       setHeroInert(false);
       setContextInert(false);
       if (preserveView) {
@@ -546,6 +589,7 @@ export function OpeningGate() {
       delete stage.dataset.gate;
       delete stage.dataset.gateMotion;
       delete stage.dataset.gateProbe;
+      delete stage.dataset.gateInstant;
       setHeroInert(false);
       setContextInert(false);
     };

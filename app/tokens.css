@@ -45,17 +45,20 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Movimento */
+  /* Movimento — ver docs/MOTION.md */
   --dur-fast: 180ms;
   --dur-base: 280ms;
   --dur-reveal: 520ms;
-  --dur-sheet: 680ms;
-  --dur-return: 560ms;
-  --stagger: 50ms;
+  --dur-item: 420ms;      /* entrada de cada item dentro de uma cena */
+  --dur-sheet: 880ms;     /* descida da folha do Contexto */
+  --dur-return: 560ms;    /* retorno da folha ao topo */
+  --dur-marker: 900ms;    /* desenho das hairlines de capítulo e do fio */
+  --stagger: 55ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Altura do header sticky (4.75rem + borda de 1px) */
+  /* Altura do header sticky (4.75rem + borda de 1px; 4.05rem compacto no scroll) */
   --site-header-h: calc(4.75rem + 1px);
+  --site-header-h-compact: calc(4.05rem + 1px);
 }

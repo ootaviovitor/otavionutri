@@ -1231,6 +1231,11 @@
   background-color: var(--bg-canvas);
 }
 
+/* Marca-d'água do rodapé é exclusiva da home (nos outros páginas fica oculta) */
+.footer-symbol {
+  display: none;
+}
+
 .footer-grid {
   display: grid;
   gap: 2rem;
@@ -1470,14 +1475,86 @@ html[data-reveal-ready="true"] [data-page="landing"] [data-reveal-item][data-rev
    ========================================================================== */
 
 [data-page="landing"] .site-header {
+  --header-h: 4.75rem;
   transition:
     background-color var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out);
 }
 
+/* Experimento P2 — header compacto no scroll: devolve canvas à leitura */
 [data-page="landing"] .site-header[data-scrolled="true"] {
+  --header-h: 4.05rem;
   background-color: rgba(14, 14, 17, 0.96);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+[data-page="landing"] .site-header__inner {
+  min-height: var(--header-h);
+  gap: 1.25rem;
+  transition: min-height var(--dur-base) var(--ease-out);
+}
+
+[data-page="landing"] .brand-link__mark {
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+[data-page="landing"] .site-header[data-scrolled="true"] .brand-link__mark {
+  width: 28px;
+}
+
+[data-page="landing"] .header-cta-desktop {
+  transition:
+    min-height var(--dur-base) var(--ease-out),
+    padding-block var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .site-header[data-scrolled="true"] .header-cta-desktop {
+  min-height: 40px;
+  padding-block: 0.5rem;
+}
+
+/* Rótulo do ato atual no header (só mobile; no desktop o fio condutor orienta) */
+[data-page="landing"] .site-header__act {
+  display: none;
+}
+
+@media (max-width: 55.999rem) {
+  [data-page="landing"] .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  [data-page="landing"] .site-header__act {
+    display: inline-block;
+    margin-left: auto;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--accent-champagne);
+    opacity: 0;
+    transform: translateY(3px);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  [data-page="landing"] .site-header__act[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 24.999rem) {
+  [data-page="landing"] .site-header__act {
+    display: none;
+  }
 }
 
 [data-page="landing"] .site-header__progress {
@@ -1708,38 +1785,48 @@ html[data-reveal-ready="true"] [data-page="landing"] [data-reveal-item][data-rev
   overflow: hidden;
 }
 
+/* Véu quente: antecipa a folha (acende em ~360ms antes de a folha ganhar corpo) */
 [data-page="landing"] .opening-stage[data-gate] .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
-  background-color: #07070a;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 10, 0.94) 0%,
+    rgba(26, 18, 10, 0.86) 100%
+  );
   opacity: 0;
   pointer-events: none;
 }
 
+/* Antecipação: 70ms de respiro antes de a folha (e o recuo do hero) partir */
 [data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"] .hero {
-  transition: transform var(--dur-sheet) var(--ease-sheet);
+  transition: transform var(--dur-sheet) var(--ease-sheet) 70ms;
 }
 
 [data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"] .hero::after {
-  transition: opacity var(--dur-sheet) var(--ease-out);
+  transition: opacity 300ms var(--ease-out) 140ms;
 }
 
 [data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"] .media-slot--hero {
-  transition: transform var(--dur-sheet) var(--ease-sheet);
+  transition: transform var(--dur-sheet) var(--ease-sheet) 70ms;
+}
+
+[data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"][data-gate="landed"] .hero::after {
+  transition: opacity 360ms var(--ease-out);
 }
 
 [data-page="landing"] .opening-stage[data-gate="landed"] .hero {
-  transform: translateY(-12px);
+  transform: translateY(-6px);
 }
 
 [data-page="landing"] .opening-stage[data-gate="landed"] .hero::after {
-  opacity: 0.42;
+  opacity: 0.26;
 }
 
 [data-page="landing"] .opening-stage[data-gate="landed"] .media-slot--hero {
-  transform: translateY(-18px) scale(1.02);
+  transform: translateY(-10px) scale(1.012);
 }
 
 [data-page="landing"] .opening-stage[data-gate="settled"] .hero {
@@ -1761,6 +1848,35 @@ html[data-reveal-ready="true"] [data-page="landing"] [data-reveal-item][data-rev
   overflow: hidden;
 }
 
+/* Hairline bronze na borda superior da folha: o detalhe de "pasta abrindo" */
+[data-page="landing"] .opening-stage[data-gate] #contexto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-bronze) 0%,
+    var(--accent-champagne) 55%,
+    transparent 92%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+[data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"] #contexto::before {
+  transition: transform var(--dur-marker) var(--ease-out) 220ms;
+}
+
+[data-page="landing"] .opening-stage[data-gate="landed"] #contexto::before,
+[data-page="landing"] .opening-stage[data-gate="settled"] #contexto::before {
+  transform: scaleX(1);
+}
+
 [data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"] #contexto {
   transition: transform var(--dur-return) var(--ease-sheet);
   will-change: transform;
@@ -1768,6 +1884,7 @@ html[data-reveal-ready="true"] [data-page="landing"] [data-reveal-item][data-rev
 
 [data-page="landing"] .opening-stage[data-gate][data-gate-motion="true"][data-gate="landed"] #contexto {
   transition-duration: var(--dur-sheet);
+  transition-delay: 70ms;
 }
 
 [data-page="landing"] .opening-stage[data-gate="landed"] #contexto,
@@ -1795,10 +1912,18 @@ html[data-reveal-ready="true"] [data-page="landing"] .opening-stage[data-gate] #
   transition-delay: 0s;
 }
 
+/* Conteúdo do Contexto entra depois que a folha chega (easing já cumpriu ~95%
+   do percurso em ~470ms), com stagger de 55ms — o gesto respira antes do texto. */
 [data-page="landing"] .opening-stage[data-gate="landed"] #contexto [data-reveal-item],
 [data-page="landing"] .opening-stage[data-gate="settled"] #contexto [data-reveal-item] {
-  animation: landing-gate-item-in 420ms var(--ease-out) both;
-  animation-delay: calc(80ms + var(--reveal-index, 0) * 45ms);
+  animation: landing-gate-item-in var(--dur-item) var(--ease-out) both;
+  animation-delay: calc(470ms + var(--reveal-index, 0) * var(--stagger));
+}
+
+/* Pulo instantâneo (âncora/atalho): o conteúdo não espera a folha */
+[data-page="landing"] .opening-stage[data-gate][data-gate-instant="true"] #contexto [data-reveal-item] {
+  animation-duration: 320ms;
+  animation-delay: calc(var(--reveal-index, 0) * 30ms);
 }
 
 /* Contexto -------------------------------------------------------------- */
@@ -2021,12 +2146,64 @@ html[data-reveal-ready="true"] [data-page="landing"] .pillars-diagram-wrap:not([
     stroke-opacity: 0.95;
     stroke-width: 2;
   }
+
+  /* Bidirecional: o nó do diagrama também chama a linha correspondente */
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="sono"]:hover) .pillar-row[data-pillar="sono"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="hidratacao"]:hover) .pillar-row[data-pillar="hidratacao"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="atividade"]:hover) .pillar-row[data-pillar="atividade"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="alimentacao"]:hover) .pillar-row[data-pillar="alimentacao"] {
+    border-color: var(--border-accent);
+    background-color: var(--accent-bronze-tint);
+  }
+
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="sono"]:hover) .pillars-diagram__spoke[data-pillar="sono"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="hidratacao"]:hover) .pillars-diagram__spoke[data-pillar="hidratacao"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="atividade"]:hover) .pillars-diagram__spoke[data-pillar="atividade"],
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group[data-pillar="alimentacao"]:hover) .pillars-diagram__spoke[data-pillar="alimentacao"] {
+    stroke-opacity: 0.95;
+    stroke-width: 2;
+  }
+
+  [data-page="landing"] .methodology-layout:has(.pillars-diagram__node-group:hover) .pillars-diagram__node-group:hover .pillars-diagram__node {
+    stroke: var(--accent-bronze);
+    fill: var(--bg-elevated);
+  }
 }
 
 /* Portal ---------------------------------------------------------------- */
 
-[data-page="landing"] .portal-panel {
-  animation: landing-portal-panel-in 320ms var(--ease-out) both;
+[data-page="landing"] .portal-tabs {
+  position: relative;
+}
+
+[data-page="landing"] .portal-tabs__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--tab-w, 0px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-bronze), var(--accent-champagne));
+  transform: translateX(var(--tab-x, 0px));
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    width var(--dur-base) var(--ease-out);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (min-width: 56rem) {
+  [data-page="landing"] .portal-tabs__indicator {
+    opacity: 1;
+  }
+}
+
+/* Transição direcional: avançar entra pela direita, voltar entra pela esquerda */
+[data-page="landing"] .portal-panel[data-direction="forward"] {
+  animation: landing-portal-forward 340ms var(--ease-out) both;
+}
+
+[data-page="landing"] .portal-panel[data-direction="backward"] {
+  animation: landing-portal-backward 340ms var(--ease-out) both;
 }
 
 [data-page="landing"] .portal-frame__bar {
@@ -2072,13 +2249,57 @@ html[data-reveal-ready="true"] [data-page="landing"] .pillars-diagram-wrap:not([
   transform: scaleX(1);
 }
 
+[data-page="landing"] .journey-card {
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .journey-card[data-reached="true"] {
+  border-color: rgba(204, 143, 70, 0.22);
+}
+
 [data-page="landing"] .journey-card__num {
-  color: var(--accent-bronze);
+  color: var(--text-muted);
   transition: color var(--dur-base) var(--ease-out);
 }
 
 [data-page="landing"] .journey-card[data-reached="true"] .journey-card__num {
   color: var(--accent-champagne);
+}
+
+/* Trilho vertical no mobile (uma coluna): preenche conforme os passos são alcançados */
+@media (max-width: 43.999rem) {
+  [data-page="landing"] .journey-grid {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  [data-page="landing"] .journey-grid::before,
+  [data-page="landing"] .journey-grid::after {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 1px;
+    pointer-events: none;
+  }
+
+  [data-page="landing"] .journey-grid::before {
+    background-color: var(--border-subtle);
+  }
+
+  [data-page="landing"] .journey-grid::after {
+    background: linear-gradient(
+      to bottom,
+      var(--accent-bronze),
+      var(--accent-champagne)
+    );
+    transform: scaleY(var(--journey-progress, 0));
+    transform-origin: top center;
+    transition: transform 700ms var(--ease-out);
+  }
 }
 
 [data-page="landing"] .journey-card__phase {
@@ -2092,6 +2313,108 @@ html[data-reveal-ready="true"] [data-page="landing"] .pillars-diagram-wrap:not([
   color: var(--accent-champagne);
   border-color: var(--border-accent);
   background-color: var(--accent-bronze-tint);
+}
+
+/* Orientação Zero — a pausa (full-bleed, sem cards) ---------------------- */
+
+[data-page="landing"] .zero-section {
+  --stagger: 90ms;
+  --dur-reveal: 640ms;
+  padding-block: clamp(5.5rem, 14vh, 10rem);
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 50% 0%,
+      rgba(204, 143, 70, 0.07),
+      transparent 72%
+    ),
+    var(--bg-canvas);
+}
+
+[data-page="landing"] .zero-pause {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+
+[data-page="landing"] .zero-pause__title {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 3.15rem);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+[data-page="landing"] .zero-pause__body {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+[data-page="landing"] .zero-copy {
+  gap: 1.1rem;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.25vw, 1.0625rem);
+  line-height: 1.7;
+}
+
+[data-page="landing"] .zero-principles {
+  gap: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+[data-page="landing"] .zero-principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.3rem 1rem;
+  padding: 1.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  translate: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .zero-principle__index {
+  grid-row: 1 / span 2;
+  padding-top: 0.2rem;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-bronze);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+[data-page="landing"] .zero-principle__title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--accent-champagne);
+}
+
+[data-page="landing"] .zero-principle__detail {
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 58rem) {
+  [data-page="landing"] .zero-pause__body {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+@media (hover: hover) {
+  [data-page="landing"] .zero-principle:hover {
+    border-color: var(--border-accent);
+  }
+
+  [data-page="landing"] .zero-principle:hover .zero-principle__index {
+    color: var(--accent-champagne);
+  }
 }
 
 /* Sobre ----------------------------------------------------------------- */
@@ -2146,7 +2469,31 @@ html[data-reveal-ready="true"] [data-page="landing"] .preconsult-box:not([data-r
   transform: scaleX(0);
 }
 
-/* CTA final ------------------------------------------------------------- */
+/* CTA final — o fio encontra o botão e recompensa quem leu --------------- */
+
+[data-page="landing"] .final-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-page="landing"] .final-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(232, 196, 143, 0.16) 48%,
+    rgba(232, 196, 143, 0.05) 56%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+[data-page="landing"] .section[data-revealed="true"] .final-cta::after {
+  animation: landing-cta-sweep 1500ms var(--ease-out) 180ms 1 both;
+}
 
 [data-page="landing"] .final-cta .btn svg {
   transition: transform var(--dur-fast) var(--ease-out);
@@ -2155,6 +2502,16 @@ html[data-reveal-ready="true"] [data-page="landing"] .preconsult-box:not([data-r
 [data-page="landing"] .final-cta .btn:hover svg,
 [data-page="landing"] .final-cta .btn:focus-visible svg {
   transform: translate(2px, -2px);
+}
+
+[data-page="landing"] .final-cta .btn svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 620ms var(--ease-out) 320ms;
+}
+
+html[data-reveal-ready="true"] [data-page="landing"] .section:not([data-revealed="true"]) .final-cta .btn svg path {
+  stroke-dashoffset: 24;
 }
 
 /* FAQ (versão animada da home) ------------------------------------------ */
@@ -2173,9 +2530,12 @@ html[data-reveal-ready="true"] [data-page="landing"] .preconsult-box:not([data-r
 [data-page="landing"] .faq-panel__inner {
   overflow: hidden;
   min-height: 0;
-  padding-bottom: 1.35rem;
   opacity: 0;
   transition: opacity 240ms var(--ease-out);
+}
+
+[data-page="landing"] .faq-panel__inner p {
+  padding-bottom: 1.35rem;
 }
 
 [data-page="landing"] .faq-panel--animated[data-open="true"] .faq-panel__inner {
@@ -2278,6 +2638,305 @@ body:has([data-page="landing"]) .cookie-banner__btn {
   }
 }
 
+/* ==========================================================================
+   O FIO DA CONSULTA — atos, fio condutor, verbos e fechamento
+   ========================================================================== */
+
+/* Atos e marcadores de capítulo ----------------------------------------- */
+
+[data-page="landing"] .act {
+  position: relative;
+}
+
+[data-page="landing"] .act-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding-block: clamp(1.25rem, 3.5vh, 2.75rem) 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+[data-page="landing"] .act-marker__numeral {
+  color: var(--accent-bronze);
+}
+
+[data-page="landing"] .act-marker__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--border-strong) 0%,
+    var(--border-subtle) 55%,
+    transparent 100%
+  );
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform var(--dur-marker) var(--ease-out) 120ms;
+}
+
+html[data-reveal-ready="true"] [data-page="landing"] .act-marker:not([data-revealed="true"]) .act-marker__rule {
+  transform: scaleX(0);
+}
+
+[data-page="landing"] .act-marker__label {
+  color: var(--text-secondary);
+}
+
+/* Fio condutor: rail lateral (desktop >= 1200px) ------------------------- */
+
+[data-page="landing"] .thread-rail {
+  display: none;
+}
+
+@media (min-width: 75rem) {
+  [data-page="landing"] .thread-rail {
+    position: fixed;
+    top: 50%;
+    left: max(0.75rem, calc((100vw - 72rem) / 2 - 2.75rem));
+    z-index: 35;
+    display: block;
+    visibility: hidden;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+  }
+
+  [data-page="landing"] .thread-rail[data-visible="true"] {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s;
+  }
+}
+
+[data-page="landing"] .thread-rail__track {
+  position: absolute;
+  top: 11.5px;
+  bottom: 11.5px;
+  left: 3px;
+  width: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-page="landing"] .thread-rail__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--accent-bronze),
+    var(--accent-champagne)
+  );
+  transform: scaleY(var(--thread-progress, 0));
+  transform-origin: top center;
+  transition: transform 140ms linear;
+  will-change: transform;
+}
+
+[data-page="landing"] .thread-rail__list {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-page="landing"] .thread-rail__node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  text-decoration: none;
+}
+
+[data-page="landing"] .thread-rail__node:focus-visible {
+  outline: 1px solid var(--accent-champagne);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+[data-page="landing"] .thread-rail__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .thread-rail__node[data-passed="true"] .thread-rail__dot {
+  background-color: rgba(232, 196, 143, 0.45);
+  border-color: rgba(232, 196, 143, 0.45);
+}
+
+[data-page="landing"] .thread-rail__node[data-active="true"] .thread-rail__dot {
+  background-color: var(--accent-champagne);
+  border-color: var(--accent-champagne);
+  transform: scale(1.35);
+}
+
+[data-page="landing"] .thread-rail__label {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  z-index: 1;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.45rem;
+  border-radius: 4px;
+  background-color: rgba(14, 14, 17, 0.92);
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .thread-rail__node:hover .thread-rail__label,
+[data-page="landing"] .thread-rail__node:focus-visible .thread-rail__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+  color: var(--accent-champagne);
+}
+
+/* Verbos — desenhar / elevar / aquecer ----------------------------------- */
+
+/* Desenhar: hairline da Proposta */
+[data-page="landing"] .value-card {
+  position: relative;
+}
+
+[data-page="landing"] .value-card::after {
+  content: "";
+  position: absolute;
+  left: 1.75rem;
+  right: 1.75rem;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-bronze), transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  [data-page="landing"] .value-card:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Desenhar: credenciais do Sobre desenham a hairline ao entrar */
+[data-page="landing"] .credential-row {
+  position: relative;
+}
+
+[data-page="landing"] .credential-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-bronze),
+    rgba(232, 196, 143, 0.35) 60%,
+    transparent 92%
+  );
+  opacity: 0.55;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 780ms var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * var(--stagger) + 120ms);
+  pointer-events: none;
+}
+
+html[data-reveal-ready="true"] [data-page="landing"] .credential-row:not([data-revealed="true"])::after {
+  transform: scaleX(0);
+}
+
+/* Aquecer: linha do FAQ aberto e hover/focus dos destinos */
+[data-page="landing"] .faq-item {
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+[data-page="landing"] .faq-item:has(.faq-trigger[aria-expanded="true"]) {
+  border-bottom-color: var(--border-accent);
+}
+
+@media (hover: hover) {
+  [data-page="landing"] .faq-item:hover {
+    border-bottom-color: var(--border-strong);
+  }
+}
+
+[data-page="landing"] .site-nav__link:focus-visible,
+[data-page="landing"] .footer-link:focus-visible,
+[data-page="landing"] .faq-trigger:focus-visible,
+[data-page="landing"] .portal-tab:focus-visible {
+  color: var(--accent-champagne);
+}
+
+/* Fechamento: rodapé e símbolo completando o fio ------------------------- */
+
+[data-page="landing"] .site-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-page="landing"] .footer-symbol {
+  display: block;
+  position: absolute;
+  right: -4rem;
+  bottom: -3rem;
+  width: clamp(14rem, 26vw, 24rem);
+  height: auto;
+  aspect-ratio: 386.39 / 309.11;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-reveal-ready="true"] [data-page="landing"] .site-footer .footer-symbol {
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transition:
+    opacity 900ms var(--ease-out) 300ms,
+    clip-path 1100ms var(--ease-out) 220ms;
+}
+
+html[data-reveal-ready="true"] [data-page="landing"] .site-footer[data-revealed="true"] .footer-symbol {
+  opacity: 0.045;
+  clip-path: inset(0 0 0 0);
+}
+
 /* Keyframes da home ----------------------------------------------------- */
 
 @keyframes landing-hero-rise {
@@ -2334,14 +2993,36 @@ body:has([data-page="landing"]) .cookie-banner__btn {
   }
 }
 
-@keyframes landing-portal-panel-in {
+/* Portal direcional: avançar entra pela direita; voltar entra pela esquerda */
+@keyframes landing-portal-forward {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(22px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes landing-portal-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fechamento: a luz atravessa o CTA final uma única vez */
+@keyframes landing-cta-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
   }
 }
 

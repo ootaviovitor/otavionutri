@@ -27,6 +27,45 @@ export interface PortalTab {
   slotLabel: string;
 }
 
+/**
+ * Leitura editorial da home em quatro atos.
+ * O ato I é a própria abertura (hero + Contexto) e não recebe marcador.
+ * Os marcadores são a única copy nova: numeral do ato + nome curto.
+ */
+export const actChapters = {
+  abertura: { numeral: "I", label: "Abertura" },
+  metodo: { numeral: "II", label: "Método" },
+  percurso: { numeral: "III", label: "Percurso" },
+  decisao: { numeral: "IV", label: "Decisão" },
+} as const;
+
+/** Seção → ato, usada pelo rótulo de orientação do header no mobile. */
+export const actBySection = {
+  contexto: actChapters.abertura,
+  proposta: actChapters.metodo,
+  metodologia: actChapters.metodo,
+  portal: actChapters.metodo,
+  jornada: actChapters.percurso,
+  "orientacao-zero": actChapters.percurso,
+  sobre: actChapters.percurso,
+  "pre-consulta": actChapters.decisao,
+  duvidas: actChapters.decisao,
+  contato: actChapters.decisao,
+  newsletter: actChapters.decisao,
+} as const;
+
+/** Nós do fio condutor (rail lateral no desktop). */
+export const threadNodes = [
+  { id: "contexto", label: "Contexto" },
+  { id: "proposta", label: "Proposta" },
+  { id: "metodologia", label: "Método" },
+  { id: "portal", label: "Portal" },
+  { id: "jornada", label: "Jornada" },
+  { id: "orientacao-zero", label: "Zero" },
+  { id: "sobre", label: "Sobre" },
+  { id: "contato", label: "Contato" },
+] as const;
+
 export const heroContent = {
   headline: "90 dias de direção e acompanhamento.",
   subheadline:

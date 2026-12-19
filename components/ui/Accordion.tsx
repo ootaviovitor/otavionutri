@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics/track";
 import { PlusIcon } from "@/components/ui/Icons";
 
 export interface AccordionEntry {
@@ -34,7 +35,12 @@ export function Accordion({ items, animated = false }: AccordionProps) {
                 className="faq-trigger"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenId(isOpen ? null : item.id)}
+                onClick={() => {
+                  setOpenId(isOpen ? null : item.id);
+                  if (animated && !isOpen) {
+                    trackEvent({ name: "faq_open", item: item.id });
+                  }
+                }}
               >
                 <span>{item.question}</span>
                 <PlusIcon className="faq-icon" />

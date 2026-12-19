@@ -17,8 +17,11 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { PreConsultationModal } from "@/components/modals/PreConsultationModal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { ActMarker } from "@/components/ui/ActMarker";
 import { OpeningGate } from "@/components/motion/OpeningGate";
 import { ScrollStoryEffects } from "@/components/motion/ScrollStoryEffects";
+import { ThreadRail } from "@/components/motion/ThreadRail";
+import { actChapters } from "@/lib/content/landing";
 
 export function LandingExperience() {
   const [preConsultOpen, setPreConsultOpen] = useState(false);
@@ -35,28 +38,52 @@ export function LandingExperience() {
         <SiteHeader />
 
         <main id="conteudo-principal">
-          <OpeningGate />
-          <div className="opening-stage">
-            <HeroSection
+          <div className="act" data-act="1">
+            <OpeningGate />
+            <div className="opening-stage">
+              <HeroSection
+                onOpenPreConsultation={() => setPreConsultOpen(true)}
+              />
+              <ContextSection />
+            </div>
+          </div>
+
+          <div className="act" data-act="2">
+            <ActMarker
+              numeral={actChapters.metodo.numeral}
+              label={actChapters.metodo.label}
+            />
+            <ValuePropositionSection />
+            <MethodologySection />
+            <DigitalExperienceSection />
+          </div>
+
+          <div className="act" data-act="3">
+            <ActMarker
+              numeral={actChapters.percurso.numeral}
+              label={actChapters.percurso.label}
+            />
+            <JourneySection />
+            <ZeroOrientationSection />
+            <AboutSection />
+          </div>
+
+          <div className="act" data-act="4">
+            <ActMarker
+              numeral={actChapters.decisao.numeral}
+              label={actChapters.decisao.label}
+            />
+            <PreConsultationSection
               onOpenPreConsultation={() => setPreConsultOpen(true)}
             />
-            <ContextSection />
+            <FaqSection />
+            <FinalCtaSection />
+            <NewsletterSection />
           </div>
-          <ValuePropositionSection />
-          <MethodologySection />
-          <DigitalExperienceSection />
-          <JourneySection />
-          <ZeroOrientationSection />
-          <AboutSection />
-          <PreConsultationSection
-            onOpenPreConsultation={() => setPreConsultOpen(true)}
-          />
-          <FaqSection />
-          <FinalCtaSection />
-          <NewsletterSection />
         </main>
 
         <SiteFooter />
+        <ThreadRail />
       </div>
 
       <PreConsultationModal

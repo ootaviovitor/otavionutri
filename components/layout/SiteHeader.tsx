@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { trackEvent } from "@/lib/analytics/track";
+import { actBySection } from "@/lib/content/landing";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
@@ -16,13 +17,19 @@ const navItems = [
   { href: "/#duvidas", label: "Dúvidas" },
 ] as const;
 
-const sectionIds = navItems.map((item) => item.href.split("#")[1]);
+const navSectionIds = new Set<string>(
+  navItems.map((item) => item.href.split("#")[1])
+);
+const trackedSectionIds = Object.keys(actBySection);
 const SCROLL_THRESHOLD = 24;
+
+type ActLabel = (typeof actBySection)[keyof typeof actBySection];
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [activeAct, setActiveAct] = useState<ActLabel | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const whatsappUrl = buildWhatsAppUrl();
@@ -57,8 +64,11 @@ export function SiteHeader() {
 
       const header = document.querySelector<HTMLElement>(".site-header");
       const offset = (header?.offsetHeight ?? 76) + 32;
+      const isLanding =
+        document.querySelector('[data-page="landing"]') !== null;
+      const ids = isLanding ? trackedSectionIds : navSectionIds;
       let current: string | null = null;
-      for (const id of sectionIds) {
+      for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
@@ -67,7 +77,14 @@ export function SiteHeader() {
           break;
         }
       }
-      setActiveSection(current);
+      setActiveSection(
+        current && navSectionIds.has(current) ? current : null
+      );
+      setActiveAct(
+        isLanding && current
+          ? (actBySection[current as keyof typeof actBySection] ?? null)
+          : null
+      );
     };
 
     const onScroll = () => {
@@ -85,6 +102,8 @@ export function SiteHeader() {
     };
   }, []);
 
+  const showAct = scrolled && activeAct !== null;
+
   return (
     <header
       className="site-header"
@@ -100,6 +119,14 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
+
+        <span
+          className="site-header__act"
+          data-visible={showAct ? "true" : "false"}
+          aria-hidden="true"
+        >
+          {activeAct ? `${activeAct.numeral} · ${activeAct.label}` : ""}
+        </span>
 
         <nav className="site-nav" aria-label="Navegação principal">
           {navItems.map((item) => {

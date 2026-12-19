@@ -3,13 +3,15 @@ import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { CookiePreferencesButton } from "@/components/analytics/CookiePreferencesButton";
 import { TrackedAnchor } from "@/components/analytics/TrackedAnchor";
+import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
 export function SiteFooter() {
   const whatsappUrl = buildWhatsAppUrl();
   const activeSocials = siteConfig.social.filter((item) => Boolean(item.href));
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-reveal>
+      <BrandSymbol className="footer-symbol" decorative />
       <div className="container">
         <div className="footer-grid">
           <div>

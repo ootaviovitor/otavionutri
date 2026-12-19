@@ -34,7 +34,16 @@ export type AnalyticsEvent =
       whatsapp_channel: boolean;
     }
   | { name: "outbound_social_click"; network: "instagram" }
-  | { name: "cta_phone_click"; location: "footer" | "contact" };
+  | { name: "cta_phone_click"; location: "footer" | "contact" }
+  // Home — narrativa de movimento "O Fio da Consulta"
+  | { name: "gate_complete" }
+  | { name: "gate_return" }
+  | { name: "section_reach"; section: string }
+  | { name: "scroll_depth"; percent: 25 | 50 | 75 | 100 }
+  | { name: "thread_complete" }
+  | { name: "portal_tab_change"; tab: string }
+  | { name: "journey_reach"; step: string }
+  | { name: "faq_open"; item: string };
 
 export const ANALYTICS_EVENT_NAME = "otavio:analytics";
 
