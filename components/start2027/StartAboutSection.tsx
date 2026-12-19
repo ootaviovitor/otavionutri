@@ -46,7 +46,7 @@ export function StartAboutSection() {
 
           <dl className="credentials-list">
             {aboutContent.credentials.map((item) => (
-              <div key={item.label} className="credential-row">
+              <div key={item.id} className="credential-row">
                 <dt>{item.label}</dt>
                 <dd>{item.value}</dd>
               </div>

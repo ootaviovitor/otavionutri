@@ -39,9 +39,9 @@ export function AboutSection() {
           </div>
 
           <dl className="credentials-list">
-            {aboutContent.credentials.map((item, index) => (
+            {aboutContent.credentials.map((item) => (
               <div
-                key={`${item.label}-${index}`}
+                key={item.id}
                 className="credential-row"
                 data-reveal-item
               >

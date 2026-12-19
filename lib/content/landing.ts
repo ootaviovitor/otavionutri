@@ -336,15 +336,37 @@ export const aboutContent = {
     "Ao longo da prática clínica, atendi desde praticantes recreacionais que buscam organização e qualidade de vida até pessoas envolvidas com fisiculturismo — sempre traduzindo fisiologia, alimentação e suplementação em estratégias executáveis fora do consultório.",
   ],
   credentials: [
-    { label: "Formação", value: "Graduação em Nutrição (12 anos de formação)" },
-    { label: "Experiência clínica", value: "8 anos em consultório com foco em composição corporal" },
-    { label: "Especialização concluída", value: "Nutrição Esportiva" },
-    { label: "Especialização concluída", value: "Nutrição Clínica" },
     {
-      label: "Formação complementar em andamento",
-      value: "Especialização para atendimento de pessoas no espectro autista (em andamento)",
+      id: "formacao",
+      label: "Formação",
+      value: "Graduação em Nutrição (12 anos de formação)",
     },
-    { label: "Registro profissional", value: "CRN-11 5161" },
+    {
+      id: "experiencia-clinica",
+      label: "Experiência clínica",
+      value: "8 anos em consultório com foco em composição corporal",
+    },
+    {
+      id: "especializacao-esportiva",
+      label: "Especialização concluída",
+      value: "Nutrição Esportiva",
+    },
+    {
+      id: "especializacao-clinica",
+      label: "Especialização concluída",
+      value: "Nutrição Clínica",
+    },
+    {
+      id: "formacao-complementar",
+      label: "Formação complementar em andamento",
+      value:
+        "Especialização para atendimento de pessoas no espectro autista (em andamento)",
+    },
+    {
+      id: "registro-profissional",
+      label: "Registro profissional",
+      value: "CRN-11 5161",
+    },
   ],
   portraitSlotLabel: "Nutrição Clínica e Esportiva · Atendimento online",
 } as const;
