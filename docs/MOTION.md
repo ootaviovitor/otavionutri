@@ -167,8 +167,8 @@ exibe o ato atual (`II · Método`) como orientação discreta.
 
 - Com `data-scrolled="true"` (após 24px), o header reduz a altura interna de
   `4.75rem` para `4.05rem` em `280ms`, encolhe a marca de 34px para 28px e o
-  CTA desktop para 40px. A barra de progresso de leitura continua no rodapé do
-  header (`scaleX`).
+  CTA desktop para 40px. O progresso de leitura fica exclusivamente no fio
+  lateral — o header não tem barra de progresso própria.
 - Em `< 56rem`, o ato atual aparece como rótulo discreto em champagne
   (`II · Método`), oculto em telas `≤ 399px` para não disputar espaço com a
   marca. O scrollspy cobre todas as seções de `actBySection`.

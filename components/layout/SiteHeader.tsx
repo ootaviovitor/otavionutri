@@ -31,7 +31,6 @@ export function SiteHeader() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [activeAct, setActiveAct] = useState<ActLabel | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
   const whatsappUrl = buildWhatsAppUrl();
 
   useEffect(() => {
@@ -53,14 +52,6 @@ export function SiteHeader() {
       frame = 0;
       const scrollY = window.scrollY;
       setScrolled(scrollY > SCROLL_THRESHOLD);
-
-      const root = document.documentElement;
-      const maxScroll = root.scrollHeight - window.innerHeight;
-      const progress =
-        maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
-      }
 
       const header = document.querySelector<HTMLElement>(".site-header");
       const offset = (header?.offsetHeight ?? 76) + 32;
@@ -172,10 +163,6 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-
-      <span className="site-header__progress" aria-hidden="true">
-        <span ref={progressRef} className="site-header__progress-bar" />
-      </span>
 
       {menuOpen ? (
         <div id="mobile-nav-drawer" className="mobile-drawer">
