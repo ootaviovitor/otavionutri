@@ -33,6 +33,7 @@ app/
   opengraph-image.tsx             ← geração estática de og:image (1200×630)
   privacidade/page.tsx            ← Política de Privacidade (LGPD)
   descadastro/page.tsx            ← Autoatendimento de revogação por token
+  admin/                          ← painel protegido da newsletter (login por senha, lista, detalhe, exportação CSV)
   robots.ts / sitemap.ts          ← rastreamento e indexação
   start-2027/                     ← campanha Projeto Start 2027 (tema claro isolado + checkout embutido)
     obrigado/page.tsx             ← página de retorno pós-pagamento Stripe (noindex)
@@ -41,6 +42,7 @@ app/
     webhooks/stripe/              ← webhook assinado persistindo inscritos pagos no Supabase
     newsletter/subscribe/         ← cadastro granular (e-mail + WhatsApp opcional) + trilha de auditoria
     newsletter/unsubscribe/       ← revogação parcial/total via RPC no Supabase
+    admin/subscribers/export/     ← exportação CSV da base (protegida por sessão admin)
   tokens.css / base.css / globals.css
 components/
   LandingExperience.tsx           ← orquestração das 12 seções + modal de pré-consulta
@@ -78,12 +80,24 @@ Consulte [`.env.example`](./.env.example). Em produção/preview na Vercel, conf
 
 - `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
 - `LGPD_IP_HASH_SALT` (string aleatória longa para hash de IP nos logs de consentimento)
+- `ADMIN_PASSWORD` (senha de acesso ao painel `/admin`; obrigatória para o painel funcionar) e opcionalmente `ADMIN_SESSION_SECRET` (segredo do cookie de sessão; se ausente, derivado da senha)
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` (padrão: `5599984392185`)
 - `NEXT_PUBLIC_TYPEBOT_URL` (padrão: `https://typebot.co/pre-consulta-drotavio`)
 - `NEXT_PUBLIC_INSTAGRAM_URL` (padrão: `https://www.instagram.com/otavviocosta`)
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` (padrão: `G-S42ZDPR4QT`) e opcionalmente `NEXT_PUBLIC_GTM_ID`
 - `NEXT_PUBLIC_SHOW_PUBLIC_PRICE` (`false` por padrão conforme regra ética da PRD)
 - Para o checkout embutido da campanha `/start-2027` (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_START_2027_PRICE_ID`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_START_2027_*`), consulte [`STRIPE_INTEGRATION_TODO.md`](./STRIPE_INTEGRATION_TODO.md).
+
+---
+
+## Painel administrativo (`/admin`)
+
+Área restrita do profissional para gerenciar os inscritos da newsletter sem abrir o dashboard do Supabase.
+
+- **Acesso:** `/admin/login` com a senha definida em `ADMIN_PASSWORD`. A sessão fica em cookie `HttpOnly` assinado com HMAC-SHA256, válido por 12h; tentativas de login são limitadas (8 por 10 min por IP/processo). Sem `ADMIN_PASSWORD` configurada, o login é recusado.
+- **O que faz:** lista paginada de `newsletter_subscribers` (25 por página), busca por e-mail/WhatsApp, filtros por status e canal, cards de resumo (total, ativos, descadastrados, WhatsApp ativo, novos em 30 dias), página de detalhe `/admin/inscritos/[id]` com a trilha `newsletter_consent_logs`, e revogação de consentimento (e-mail, WhatsApp ou total) chamando a mesma RPC do descadastro público.
+- **Exportação:** `GET /api/admin/subscribers/export` devolve CSV (`;`, UTF-8 com BOM) respeitando os filtros ativos. O endpoint exige sessão admin (401 caso contrário).
+- **Segurança:** toda página, Server Action e Route Handler administrativo chama `requireAdmin()` / `isAdminRequest()` (`lib/admin/dal.ts`) antes de tocar nos dados. `/admin` está em `robots.ts` como `disallow` e as páginas usam `noindex`. O código fica em `app/admin/`, `lib/admin/` e `app/api/admin/`.
 
 ---
 

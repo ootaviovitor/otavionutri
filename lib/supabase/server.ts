@@ -25,16 +25,25 @@ export function hashIpForLgpd(ip: string | null): string | null {
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
+export interface SupabaseRestResult<T> {
+  data: T | null;
+  error: string | null;
+  status: number;
+  /** Headers da resposta — usado para ler o total em `Content-Range`. */
+  headers: Headers | null;
+}
+
 export async function supabaseRest<T>(
   path: string,
   options: RequestInit & { prefer?: string } = {}
-): Promise<{ data: T | null; error: string | null; status: number }> {
+): Promise<SupabaseRestResult<T>> {
   const config = getSupabaseServerConfig();
   if (!config) {
     return {
       data: null,
       error: "Configuração do Supabase ausente no servidor.",
       status: 503,
+      headers: null,
     };
   }
 
@@ -65,15 +74,26 @@ export async function supabaseRest<T>(
         parsed && typeof parsed === "object" && "message" in parsed && parsed.message
           ? String(parsed.message)
           : `Erro Supabase (${response.status})`;
-      return { data: null, error: message, status: response.status };
+      return {
+        data: null,
+        error: message,
+        status: response.status,
+        headers: response.headers,
+      };
     }
 
-    return { data: parsed as T, error: null, status: response.status };
+    return {
+      data: parsed as T,
+      error: null,
+      status: response.status,
+      headers: response.headers,
+    };
   } catch (err) {
     return {
       data: null,
       error: err instanceof Error ? err.message : "Falha ao comunicar com Supabase.",
       status: 500,
+      headers: null,
     };
   }
 }
