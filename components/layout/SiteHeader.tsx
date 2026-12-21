@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { trackEvent } from "@/lib/analytics/track";
 import { actBySection } from "@/lib/content/landing";
-import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { BrandSymbol } from "@/components/visual/BrandSymbol";
 
 const navItems = [
@@ -26,24 +26,10 @@ const SCROLL_THRESHOLD = 24;
 type ActLabel = (typeof actBySection)[keyof typeof actBySection];
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [activeAct, setActiveAct] = useState<ActLabel | null>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const whatsappUrl = buildWhatsAppUrl();
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
 
   useEffect(() => {
     let frame = 0;
@@ -150,62 +136,24 @@ export function SiteHeader() {
             <ArrowUpRightIcon />
           </a>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setMenuOpen((prev) => !prev)}
+          {/* Mobile: header enxuto, só logo + WhatsApp (sem menu) */}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--secondary header-cta-mobile"
+            onClick={() =>
+              trackEvent({
+                name: "cta_whatsapp_click",
+                location: "header_mobile",
+              })
+            }
           >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
+            WhatsApp
+            <ArrowUpRightIcon />
+          </a>
         </div>
       </div>
-
-      {menuOpen ? (
-        <div id="mobile-nav-drawer" className="mobile-drawer">
-          <div className="container">
-            <nav className="mobile-drawer__nav" aria-label="Navegação móvel">
-              {navItems.map((item, index) => {
-                const sectionId = item.href.split("#")[1];
-                const active = activeSection === sectionId;
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="mobile-drawer__link"
-                    aria-current={active ? "location" : undefined}
-                    style={
-                      { "--drawer-index": index } as CSSProperties
-                    }
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
-            </nav>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary mobile-drawer__cta"
-              onClick={() => {
-                trackEvent({
-                  name: "cta_whatsapp_click",
-                  location: "header_mobile",
-                });
-                setMenuOpen(false);
-              }}
-            >
-              Conversar pelo WhatsApp
-              <ArrowUpRightIcon />
-            </a>
-          </div>
-        </div>
-      ) : null}
     </header>
   );
 }
