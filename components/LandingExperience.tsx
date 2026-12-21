@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { StickyMobileCta } from "@/components/layout/StickyMobileCta";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ContextSection } from "@/components/sections/ContextSection";
 import { ValuePropositionSection } from "@/components/sections/ValuePropositionSection";
@@ -84,6 +85,7 @@ export function LandingExperience() {
 
         <SiteFooter />
         <ThreadRail />
+        <StickyMobileCta />
       </div>
 
       <PreConsultationModal

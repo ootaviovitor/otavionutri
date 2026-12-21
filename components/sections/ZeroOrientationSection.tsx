@@ -1,4 +1,5 @@
-import { zeroOrientationContent } from "@/lib/content/landing";
+import { bridgeLines, zeroOrientationContent } from "@/lib/content/landing";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 import { Section } from "@/components/ui/Section";
 
 /**
@@ -48,6 +49,8 @@ export function ZeroOrientationSection() {
           </ol>
         </div>
       </div>
+
+      <SectionBridge text={bridgeLines.orientacaoZero} />
     </Section>
   );
 }

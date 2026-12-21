@@ -1,4 +1,5 @@
-import { contextContent } from "@/lib/content/landing";
+import { bridgeLines, contextContent } from "@/lib/content/landing";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 import { Section, SectionHeader } from "@/components/ui/Section";
 
 export function ContextSection() {
@@ -34,6 +35,8 @@ export function ContextSection() {
           ))}
         </ol>
       </div>
+
+      <SectionBridge text={bridgeLines.contexto} />
     </Section>
   );
 }

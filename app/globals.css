@@ -3056,3 +3056,516 @@ html[data-reveal-ready="true"] [data-page="landing"] .site-footer[data-revealed=
     transition-delay: 0s !important;
   }
 }
+
+/* ==========================================================================
+   SPEC DE DESIGN 20/12/2026 — autoridade + linha dos 90 dias
+   (branch design/lp-autoridade-90dias; ver spec-design-lp-otavionutri.md)
+   ========================================================================== */
+
+/* Contraste: texto secundário nunca mais escuro que areia sobre preto */
+[data-page="landing"] {
+  --text-muted: var(--text-secondary);
+}
+
+/* Hero — faixa de autoridade + hint de scroll --------------------------- */
+
+[data-page="landing"] .hero__authority {
+  color: var(--text-secondary);
+}
+
+[data-page="landing"] .hero__authority span:first-child {
+  color: var(--accent-champagne);
+  font-weight: 500;
+}
+
+[data-page="landing"] .hero__scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .hero__scroll-hint:hover,
+[data-page="landing"] .hero__scroll-hint:focus-visible {
+  color: var(--accent-champagne);
+}
+
+/* No desktop o cue central já cumpre esse papel */
+@media (min-width: 60rem) {
+  [data-page="landing"] .hero__scroll-hint {
+    display: none;
+  }
+}
+
+/* Proposta — números de processo + lista enxuta ------------------------- */
+
+[data-page="landing"] .process-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-block: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 52rem) {
+  [data-page="landing"] .process-numbers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-page="landing"] .process-numbers__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+[data-page="landing"] .process-numbers__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent-bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-page="landing"] .process-numbers__label {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 22ch;
+}
+
+[data-page="landing"] .value-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 52rem) {
+  [data-page="landing"] .value-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+[data-page="landing"] .value-list__item {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  [data-page="landing"] .value-list__item:hover {
+    border-bottom-color: var(--border-accent);
+  }
+}
+
+[data-page="landing"] .value-list__title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--accent-champagne);
+}
+
+[data-page="landing"] .value-list__desc {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+/* Linhas-ponte (loop de curiosidade entre seções) ----------------------- */
+
+[data-page="landing"] .section-bridge {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  max-width: 46rem;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+[data-page="landing"] .section-bridge__line {
+  flex: none;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent-bronze), transparent);
+  transform: translateY(-0.3em);
+}
+
+/* Metodologia — "Como eu penso" ------------------------------------------ */
+
+[data-page="landing"] .clinical-thinking {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+[data-page="landing"] .clinical-thinking__header {
+  max-width: 44rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+[data-page="landing"] .clinical-thinking__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+[data-page="landing"] .clinical-thinking__title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+[data-page="landing"] .clinical-thinking__lead {
+  margin-top: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+[data-page="landing"] .clinical-thinking__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 58rem) {
+  [data-page="landing"] .clinical-thinking__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+[data-page="landing"] .clinical-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  [data-page="landing"] .clinical-card:hover,
+  [data-page="landing"] .context-item:hover,
+  [data-page="landing"] .journey-card:hover,
+  [data-page="landing"] .pillar-row:hover {
+    border-color: var(--border-accent);
+  }
+}
+
+[data-page="landing"] .clinical-card__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+[data-page="landing"] .clinical-card__trigger {
+  margin-top: 0.65rem;
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--accent-champagne);
+}
+
+[data-page="landing"] .clinical-card__step {
+  margin-top: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+[data-page="landing"] .clinical-card__step-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+/* Portal — screenshot real quando `image` for preenchido ---------------- */
+
+[data-page="landing"] .portal-frame__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/* Sobre claro, de respiro (decisão 20/12/2026) -------------------------- */
+
+[data-page="landing"] .section--light {
+  background-color: #f2ede6;
+  color: #0e0e11;
+}
+
+[data-page="landing"] .section--light .section-title {
+  color: #0e0e11;
+}
+
+[data-page="landing"] .about-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-deep);
+  margin-bottom: 0.75rem;
+}
+
+[data-page="landing"] .section--light .about-subtitle {
+  color: var(--accent-bronze-deep);
+}
+
+[data-page="landing"] .section--light .about-bio {
+  color: #16161b;
+}
+
+[data-page="landing"] .section--light .about-portrait {
+  border: 1px solid #b8b2a7;
+  background: radial-gradient(
+    ellipse at 70% 15%,
+    rgba(204, 143, 70, 0.22),
+    #faf7f2 58%,
+    #f2ede6 100%
+  );
+}
+
+[data-page="landing"] .section--light .about-portrait .media-slot__caption {
+  border-top-color: #b8b2a7;
+}
+
+[data-page="landing"] .section--light .about-portrait .media-slot__title {
+  color: var(--accent-bronze-deep);
+}
+
+[data-page="landing"] .section--light .about-portrait .media-slot__note {
+  color: #16161b;
+}
+
+[data-page="landing"] .about-timeline {
+  margin-top: 2.25rem;
+  border-left: 1px solid #b8b2a7;
+  display: grid;
+  gap: 1.5rem;
+}
+
+[data-page="landing"] .about-timeline__item {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.75rem;
+}
+
+[data-page="landing"] .about-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  top: 0.45rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-bronze-deep);
+}
+
+[data-page="landing"] .about-timeline__marker {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-deep);
+}
+
+[data-page="landing"] .about-timeline__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #0e0e11;
+}
+
+[data-page="landing"] .about-timeline__detail {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #16161b;
+  max-width: 52ch;
+}
+
+[data-page="landing"] .section--light .credentials-list {
+  border-top-color: #b8b2a7;
+}
+
+[data-page="landing"] .section--light .credential-row {
+  border-bottom-color: #b8b2a7;
+}
+
+[data-page="landing"] .section--light .credential-row dt {
+  color: #16161b;
+}
+
+[data-page="landing"] .section--light .credential-row dd {
+  color: #0e0e11;
+}
+
+[data-page="landing"] .section--light .section-bridge {
+  color: #16161b;
+}
+
+[data-page="landing"] .section--light .section-bridge__line {
+  background: linear-gradient(
+    to right,
+    var(--accent-bronze-deep),
+    transparent
+  );
+}
+
+/* Linha dos 90 dias — dia no rail + barra mobile ------------------------- */
+
+[data-page="landing"] .thread-rail__day {
+  margin-left: 0.45rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+[data-page="landing"] .thread-rail__node[data-active="true"] .thread-rail__day,
+[data-page="landing"] .thread-rail__node:hover .thread-rail__day {
+  opacity: 1;
+  color: var(--accent-champagne);
+}
+
+[data-page="landing"] .days-progress {
+  position: fixed;
+  top: var(--site-header-h-compact);
+  left: 0;
+  right: 0;
+  z-index: 39;
+  height: 2px;
+  background-color: var(--border-subtle);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+  pointer-events: none;
+}
+
+[data-page="landing"] .days-progress[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s;
+}
+
+[data-page="landing"] .days-progress__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--accent-bronze),
+    var(--accent-champagne)
+  );
+  transform: scaleX(var(--thread-progress, 0));
+  transform-origin: left center;
+  transition: transform 140ms linear;
+}
+
+[data-page="landing"] .days-progress__label {
+  position: absolute;
+  top: 0.45rem;
+  right: var(--gutter);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(14, 14, 17, 0.92);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-champagne);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 75rem) {
+  [data-page="landing"] .days-progress {
+    display: none;
+  }
+}
+
+/* Header mobile: só logo + WhatsApp -------------------------------------- */
+
+.header-cta-mobile {
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .header-cta-mobile {
+    display: none;
+  }
+}
+
+/* Sticky CTA inferior (mobile) ------------------------------------------- */
+
+[data-page="landing"] .sticky-mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 17, 0.96) 55%,
+    rgba(14, 14, 17, 0)
+  );
+  transform: translateY(110%);
+  visibility: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+
+[data-page="landing"] .sticky-mobile-cta[data-visible="true"] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    visibility 0s;
+}
+
+[data-page="landing"] .sticky-mobile-cta__btn {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+}
+
+@media (min-width: 56rem) {
+  [data-page="landing"] .sticky-mobile-cta {
+    display: none;
+  }
+}
+
+/* Banner de cookies acima do sticky CTA no mobile ----------------------- */
+
+@media (max-width: 55.999rem) {
+  body:has([data-page="landing"]) .cookie-banner {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}

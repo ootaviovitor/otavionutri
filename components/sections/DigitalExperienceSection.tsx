@@ -8,7 +8,12 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { digitalExperienceContent } from "@/lib/content/landing";
+import {
+  bridgeLines,
+  digitalExperienceContent,
+  type PortalTab,
+} from "@/lib/content/landing";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 import { trackEvent } from "@/lib/analytics/track";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/Icons";
@@ -20,7 +25,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function DigitalExperienceSection() {
-  const tabs = digitalExperienceContent.tabs;
+  const tabs: PortalTab[] = [...digitalExperienceContent.tabs];
   const [activeId, setActiveId] = useState<string>(tabs[0].id);
   const [direction, setDirection] = useState<TabDirection>("forward");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -170,16 +175,37 @@ export function DigitalExperienceSection() {
               <span>Portal do Paciente · {activeTab.label}</span>
             </div>
 
-            <div className="portal-frame__skeleton" aria-hidden="true">
-              <div className="portal-frame__bar portal-frame__bar--wide" />
-              <div className="portal-frame__bar portal-frame__bar--mid" />
-              <div className="portal-frame__bar portal-frame__bar--wide" />
-            </div>
-
-            <span className="portal-frame__label">{activeTab.slotLabel}</span>
+            {/*
+              TODO-PORTAL: preencher `image`/`imageAlt` de cada aba em
+              lib/content/landing.ts com os screenshots reais do portal
+              (paciente fictício). Com imagem, o esqueleto e o selo de
+              "estrutura ilustrativa" somem automaticamente.
+            */}
+            {activeTab.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="portal-frame__image"
+                src={activeTab.image}
+                alt={activeTab.imageAlt ?? activeTab.slotLabel}
+                loading="lazy"
+              />
+            ) : (
+              <>
+                <div className="portal-frame__skeleton" aria-hidden="true">
+                  <div className="portal-frame__bar portal-frame__bar--wide" />
+                  <div className="portal-frame__bar portal-frame__bar--mid" />
+                  <div className="portal-frame__bar portal-frame__bar--wide" />
+                </div>
+                <span className="portal-frame__label">
+                  {activeTab.slotLabel}
+                </span>
+              </>
+            )}
           </div>
         </div>
       </div>
+
+      <SectionBridge text={bridgeLines.portal} />
     </Section>
   );
 }

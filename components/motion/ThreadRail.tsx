@@ -6,15 +6,19 @@ import { threadNodes } from "@/lib/content/landing";
 const READING_BAND = 0.28;
 
 /**
- * Fio condutor: rail de 1px na margem esquerda (desktop largo) que mostra
- * onde a leitura está e quanto falta. Começa depois do Contexto para não
- * competir com a abertura e completa no CTA final.
+ * Linha dos 90 dias: rail de 1px na margem esquerda (desktop largo) que
+ * mostra onde a leitura está como marco do acompanhamento (Dia 0 no
+ * Contexto até Dia 90 no CTA final). No mobile, vira barra fina no topo
+ * com o dia atual. Começa depois do Contexto para não competir com a
+ * abertura e completa no CTA final.
  *
  * É orientação, não decoração: cada nó é uma âncora nativa e o estado ativo
  * usa aria-current. Só lê geometria; nunca intercepta scroll.
  */
 export function ThreadRail() {
   const railRef = useRef<HTMLElement | null>(null);
+  const mobileBarRef = useRef<HTMLDivElement | null>(null);
+  const mobileDayRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -56,10 +60,19 @@ export function ThreadRail() {
             : 0;
 
       rail.style.setProperty("--thread-progress", progress.toFixed(4));
+      mobileBarRef.current?.style.setProperty(
+        "--thread-progress",
+        progress.toFixed(4)
+      );
 
       const contextPassed =
         context.getBoundingClientRect().top < window.innerHeight * 0.3;
       rail.dataset.visible = contextPassed ? "true" : "false";
+      if (mobileBarRef.current) {
+        mobileBarRef.current.dataset.visible = contextPassed
+          ? "true"
+          : "false";
+      }
 
       let current: string | null = null;
       for (const link of links) {
@@ -72,6 +85,12 @@ export function ThreadRail() {
 
       if (current !== lastActive) {
         lastActive = current;
+        const currentNode = threadNodes.find((node) => node.id === current);
+        if (mobileDayRef.current) {
+          mobileDayRef.current.textContent = currentNode
+            ? `Dia ${currentNode.day} de 90`
+            : "Dia 0 de 90";
+        }
         let currentIndex = -1;
         links.forEach((link, index) => {
           if (link.dataset.threadNode === current) currentIndex = index;
@@ -128,11 +147,25 @@ export function ThreadRail() {
   }, []);
 
   return (
-    <nav
-      ref={railRef}
-      className="thread-rail"
-      aria-label="Progresso na página"
-    >
+    <>
+      {/* Barra fina mobile: dia atual da linha dos 90 dias */}
+      <div
+        ref={mobileBarRef}
+        className="days-progress"
+        data-visible="false"
+        aria-hidden="true"
+      >
+        <span className="days-progress__fill" />
+        <span ref={mobileDayRef} className="days-progress__label">
+          Dia 0 de 90
+        </span>
+      </div>
+
+      <nav
+        ref={railRef}
+        className="thread-rail"
+        aria-label="Linha dos 90 dias: progresso na página"
+      >
       <span className="thread-rail__track" aria-hidden="true">
         <span className="thread-rail__fill" />
       </span>
@@ -144,13 +177,20 @@ export function ThreadRail() {
               href={`#${node.id}`}
               className="thread-rail__node"
               data-thread-node={node.id}
+              aria-label={`${node.label} — Dia ${node.day} de 90`}
             >
               <span className="thread-rail__dot" aria-hidden="true" />
-              <span className="thread-rail__label">{node.label}</span>
+              <span className="thread-rail__day" aria-hidden="true">
+                {node.day}
+              </span>
+              <span className="thread-rail__label">
+                Dia {node.day} · {node.label}
+              </span>
             </a>
           </li>
         ))}
-      </ol>
-    </nav>
+        </ol>
+      </nav>
+    </>
   );
 }
