@@ -1,4 +1,5 @@
-import { journeyContent } from "@/lib/content/landing";
+import { bridgeLines, journeyContent } from "@/lib/content/landing";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 import { Section, SectionHeader } from "@/components/ui/Section";
 
 export function JourneySection() {
@@ -22,6 +23,8 @@ export function JourneySection() {
           </li>
         ))}
       </ol>
+
+      <SectionBridge text={bridgeLines.jornada} />
     </Section>
   );
 }

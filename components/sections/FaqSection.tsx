@@ -1,4 +1,5 @@
-import { faqContent } from "@/lib/content/landing";
+import { bridgeLines, faqContent } from "@/lib/content/landing";
+import { SectionBridge } from "@/components/ui/SectionBridge";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -14,6 +15,8 @@ export function FaqSection() {
       <div data-reveal-item>
         <Accordion items={faqContent.items} animated />
       </div>
+
+      <SectionBridge text={bridgeLines.faq} />
     </Section>
   );
 }
