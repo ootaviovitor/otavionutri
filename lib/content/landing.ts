@@ -25,6 +25,14 @@ export interface PortalTab {
   description: string;
   highlights: string[];
   slotLabel: string;
+  /**
+   * TODO-PORTAL: quando os screenshots reais do portal (paciente fictício)
+   * estiverem prontos, salvar em public/images/portal-<id>.png e preencher
+   * `image` em cada aba abaixo. Com `image`, o esqueleto some e a foto
+   * entra no frame; sem `image`, o mockup atual é mantido.
+   */
+  image?: string;
+  imageAlt?: string;
 }
 
 /**
@@ -55,16 +63,45 @@ export const actBySection = {
 } as const;
 
 /** Nós do fio condutor (rail lateral no desktop). */
+/**
+ * Linha dos 90 dias: cada seção é um marco do acompanhamento.
+ * Os dias são um dispositivo de leitura (a página como primeira consulta),
+ * não uma promessa de evolução — ajustar os marcos se o Otávio preferir
+ * outra distribuição.
+ */
 export const threadNodes = [
-  { id: "contexto", label: "Contexto" },
-  { id: "proposta", label: "Proposta" },
-  { id: "metodologia", label: "Método" },
-  { id: "portal", label: "Portal" },
-  { id: "jornada", label: "Jornada" },
-  { id: "orientacao-zero", label: "Zero" },
-  { id: "sobre", label: "Sobre" },
-  { id: "contato", label: "Contato" },
+  { id: "contexto", label: "Contexto", day: 0 },
+  { id: "proposta", label: "Proposta", day: 7 },
+  { id: "metodologia", label: "Método", day: 15 },
+  { id: "portal", label: "Portal", day: 30 },
+  { id: "jornada", label: "Jornada", day: 45 },
+  { id: "orientacao-zero", label: "Zero", day: 60 },
+  { id: "sobre", label: "Sobre", day: 75 },
+  { id: "pre-consulta", label: "Pré-consulta", day: 83 },
+  { id: "contato", label: "Contato", day: 90 },
 ] as const;
+
+/**
+ * Linhas-ponte: fecham cada seção abrindo a pergunta que a próxima responde
+ * (loop de curiosidade). Textos-rascunho para aprovação do Otávio.
+ */
+export const bridgeLines = {
+  contexto:
+    "O problema raramente é falta de esforço. É falta de direção — e direção se constrói assim:",
+  proposta:
+    "Mas direção não é só plano. É o que acontece quando a rotina aperta — e é aí que entra o raciocínio clínico:",
+  metodologia:
+    "Raciocínio sem organização vira memória. Por isso tudo fica registrado num lugar só:",
+  portal:
+    "Com a ferramenta no lugar, o caminho dos 90 dias fica previsível. Veja o passo a passo:",
+  jornada:
+    "E tudo isso começa sem virar a vida de cabeça para baixo. O primeiro passo tem nome:",
+  orientacaoZero:
+    "Quem conduz esse processo, afinal? Conheça quem vai estar do outro lado:",
+  sobre:
+    "Se fez sentido até aqui, o próximo passo pode ser leve: entender o seu momento antes de conversar.",
+  faq: "Restou alguma dúvida que não está aqui? A conversa resolve:",
+} as const;
 
 export const heroContent = {
   headline: "90 dias de direção e acompanhamento.",
@@ -73,6 +110,10 @@ export const heroContent = {
   primaryCta: "Quero conhecer o acompanhamento",
   secondaryCta: "Experimentar pré-consulta gratuita",
   credentialsLine: "Otávio Costa Garcia · Nutricionista · CRN-11 5161",
+  authorityLine:
+    "CRN-11 5161 · Nutrição Esportiva e Estética · 8 anos de clínica",
+  focusLine: "Hipertrofia · Redução de gordura · Recomposição corporal",
+  scrollHint: "2 minutos pra entender como funciona",
 } as const;
 
 export const contextContent = {
@@ -111,6 +152,12 @@ export const valuePropositionContent = {
   heading:
     "O acompanhamento não termina na entrega de um planejamento alimentar. Ele continua durante os 90 dias.",
   lead: "Em vez de uma consulta pontual com entrega de dieta, você entra em um ciclo acompanhado de investigação, execução, leitura de resposta e ajuste profissional.",
+  processNumbers: [
+    { value: "24h", label: "plano entregue após a consulta inicial" },
+    { value: "6", label: "check-ins quinzenais com feedback" },
+    { value: "90", label: "dias de acompanhamento contínuo" },
+    { value: "12", label: "semanas de ajustes e continuidade" },
+  ],
   pillars: [
     {
       title: "Estratégia individualizada",
@@ -184,6 +231,42 @@ export const methodologyContent = {
   ],
   scopeNote:
     "A investigação respeita rigorosamente os limites de atuação do nutricionista. Quando necessário, há orientação para acompanhamento complementar com outros profissionais de saúde.",
+  /**
+   * "Como eu penso" — demonstração de método (art. 54 do Código de Ética:
+   * divulgar técnicas e métodos é permitido). Sem paciente, sem resultado.
+   * [A CONFIRMAR] Textos-rascunho: validação clínica do Otávio antes de
+   * publicar.
+   */
+  clinicalThinking: {
+    heading: "Como eu penso diante de três situações comuns",
+    lead: "O plano é só a superfície. O trabalho de verdade aparece quando algo sai do roteiro — e a decisão certa raramente é a mais óbvia.",
+    situations: [
+      {
+        title: "Quando a evolução estaciona",
+        trigger: "Semanas de treino e dieta cumpridos, mas o corpo parou de responder.",
+        investigation:
+          "Antes de mexer no plano, eu investigo sono, adesão real (não a relatada), volume e recuperação do treino e, quando faz sentido, exames.",
+        decision:
+          "Só depois dessa leitura eu ajusto — porque cortar caloria no escuro costuma tratar o sintoma e piorar a causa.",
+      },
+      {
+        title: "Quando um exame vem alterado",
+        trigger: "Um marcador fora do esperado aparece no meio do acompanhamento.",
+        investigation:
+          "Eu leio o exame no contexto: histórico, sintomas, medicações, rotina e o que mudou desde o início do processo.",
+        decision:
+          "O que é da nutrição, eu ajusto no plano. O que foge do meu escopo, eu encaminho — e acompanho junto, sem deixar você solto entre profissionais.",
+      },
+      {
+        title: "Quando a rotina quebra",
+        trigger: "Viagem, plantão, semana fora de casa, imprevisto familiar.",
+        investigation:
+          "Eu mapeio o que da rotina permanece de pé e onde estão os pontos de maior atrito naquela semana específica.",
+        decision:
+          "O plano se adapta à semana real — refeições possíveis, horários possíveis — para você não precisar recomeçar do zero na segunda-feira.",
+      },
+    ],
+  },
 } as const;
 
 export const digitalExperienceContent = {
@@ -369,6 +452,31 @@ export const aboutContent = {
     },
   ],
   portraitSlotLabel: "Nutrição Clínica e Esportiva · Atendimento online",
+  timeline: [
+    {
+      marker: "2014",
+      title: "Formação em Nutrição",
+      detail: "Graduação concluída e início da prática profissional.",
+    },
+    {
+      marker: "8 anos",
+      title: "Clínica em consultório",
+      detail:
+        "Atendimento voltado à composição corporal, do praticante recreacional ao fisiculturismo.",
+    },
+    {
+      marker: "Especialização",
+      title: "Nutrição Esportiva e Clínica",
+      detail:
+        "Formação especializada para unir performance, saúde e leitura clínica do contexto.",
+    },
+    {
+      marker: "Hoje",
+      title: "Acompanhamento online de 90 dias",
+      detail:
+        "Consulta por videochamada, portal do paciente e check-ins quinzenais, com o mesmo rigor do consultório.",
+    },
+  ],
 } as const;
 
 export const preConsultationContent = {

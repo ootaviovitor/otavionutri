@@ -7,6 +7,7 @@ export type WhatsAppCtaLocation =
   | "hero"
   | "header"
   | "header_mobile"
+  | "sticky_mobile"
   | "final_cta"
   | "footer"
   | "start2027_hero"
