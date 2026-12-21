@@ -22,8 +22,27 @@ export function CookieConsentBanner() {
   useEffect(() => {
     const stored = getAnalyticsConsent();
     setCurrentChoice(stored);
-    setVisible(stored === "unset");
     setMounted(true);
+
+    // Não cobrir a hero: se ainda não há escolha, o banner só entra após
+    // o primeiro scroll (ou 8s). O consentimento continua sendo prévio a
+    // qualquer analytics — nada é coletado antes da decisão.
+    let cleanupDelay: (() => void) | undefined;
+    if (stored === "unset") {
+      const show = () => {
+        cleanupDelay?.();
+        setVisible(true);
+      };
+      const onScroll = () => {
+        if (window.scrollY > 240) show();
+      };
+      const timer = window.setTimeout(show, 8000);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      cleanupDelay = () => {
+        window.clearTimeout(timer);
+        window.removeEventListener("scroll", onScroll);
+      };
+    }
 
     const handleOpenPreferences = () => {
       setCurrentChoice(getAnalyticsConsent());
@@ -35,6 +54,7 @@ export function CookieConsentBanner() {
       handleOpenPreferences
     );
     return () => {
+      cleanupDelay?.();
       window.removeEventListener(
         OPEN_COOKIE_PREFERENCES_EVENT,
         handleOpenPreferences
