@@ -49,13 +49,26 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
             </button>
           </div>
 
-          <div className="hero__meta">
-            <span>{heroContent.credentialsLine}</span>
-            <span>Hipertrofia · Redução de gordura · Recomposição corporal</span>
+          {/* Faixa de autoridade: credencial agrupada logo abaixo dos CTAs */}
+          <div className="hero__meta hero__authority">
+            <span>{heroContent.authorityLine}</span>
+            <span>{heroContent.focusLine}</span>
           </div>
+
+          <a href="#contexto" className="hero__scroll-hint">
+            {heroContent.scrollHint}
+            <span aria-hidden="true"> ↓</span>
+          </a>
         </div>
 
         <div className="hero__visual">
+          {/*
+            TODO-FOTO: placeholder no formato final da foto da hero (4/5 no
+            desktop). Quando a foto do Otávio estiver pronta, substituir este
+            bloco por <Image> (next/image) preenchendo o slot, mantendo a
+            legenda. Direção do manual de marca: ambiente escuro, luz quente
+            controlada. O monograma vira marca d'água sutil sobre a foto.
+          */}
           <div className="media-slot media-slot--hero">
             <BrandSymbol
               className="media-slot__mark"
@@ -80,7 +93,7 @@ export function HeroSection({ onOpenPreConsultation }: HeroSectionProps) {
         data-gate-forward
         aria-label="Descer para o contexto do acompanhamento"
       >
-        <span className="hero__cue-label">Contexto</span>
+        <span className="hero__cue-label">{heroContent.scrollHint}</span>
         <span className="hero__cue-line" aria-hidden="true" />
       </a>
     </section>
